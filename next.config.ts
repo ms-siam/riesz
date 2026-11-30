@@ -26,10 +26,12 @@ const nextConfig: NextConfig = {
 // Configure MDX with math support
 const withMDX = createMDX({
   options: {
+    // remark-gfm: Markdown tables (used for the formula table)
     // remark-math: understands $...$ (inline) and $$...$$ (block) math in lessons
-    remarkPlugins: ["remark-math"],
+    remarkPlugins: ["remark-gfm", "remark-math"],
+    // rehype-slug: gives every heading an id, so "On this page" can jump to it
     // rehype-katex: turns that math into nicely typeset formulas (KaTeX)
-    rehypePlugins: ["rehype-katex"],
+    rehypePlugins: ["rehype-slug", "rehype-katex"],
   },
 });
 
