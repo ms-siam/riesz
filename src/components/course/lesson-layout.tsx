@@ -8,11 +8,17 @@
 //     left of the outline, level with its top
 //   - Open/closed is remembered between lessons (localStorage)
 // Small screens: no icon; the lesson page shows its "Contents" box.
+// "On this page" (the list of sections):
+//   - very wide screens: a list to the RIGHT of the lesson
+//     (from 1280px when the outline is closed, from 1536px when open)
+//   - otherwise: a small collapsible box above the lesson (placed by the
+//     lesson page itself, see components/course/reading-page.tsx)
 // ---------------------------------------------------------------
 
 "use client"; // Runs in the browser because it remembers open/closed
 
 import { useEffect, useState } from "react";
+import { OnThisPage } from "./on-this-page";
 
 // Name of the saved setting in the browser
 const STORAGE_KEY = "riesz-outline-open";
@@ -20,15 +26,18 @@ const STORAGE_KEY = "riesz-outline-open";
 type Props = {
   outline: React.ReactNode; // course title + outline list (the sidebar)
   children: React.ReactNode; // the lesson column
+  onThisPage?: boolean; // true = show the "On this page" list of sections
 };
 
-export function LessonLayout({ outline, children }: Props) {
+export function LessonLayout({ outline, children, onThisPage = false }: Props) {
   // false = closed (also what the server renders)
   const [open, setOpen] = useState(false);
 
   // After the page loads: restore the student's last choice
   useEffect(() => {
     try {
+      // Reading the browser's saved choice once after load (the server can't know it)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (localStorage.getItem(STORAGE_KEY) === "1") setOpen(true);
     } catch {
       // storage blocked (private mode etc.): just stay closed
@@ -52,8 +61,11 @@ export function LessonLayout({ outline, children }: Props) {
     // Whole page area. When open on big screens: the original two columns
     // (16rem outline + lesson). lg:pl-16 leaves room for the ✕ left of the
     // outline on 1024–1279px screens; from 1280px there is margin already.
+    // group/layout + data-open let children react to open/closed with CSS
+    // (used by the small "On this page" box in the lesson page)
     <div
-      className={`mx-auto max-w-6xl px-2 py-6 xs:px-4 sm:py-10 ${
+      data-open={open}
+      className={`group/layout mx-auto max-w-6xl px-2 py-6 xs:px-4 sm:py-10 ${
         open ? "lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10 lg:pl-16 xl:pl-4" : ""
       }`}
     >
@@ -80,6 +92,15 @@ export function LessonLayout({ outline, children }: Props) {
           <div className="absolute inset-y-0 right-full mr-4 hidden lg:block">
             <div className="sticky top-20">
               <MenuButton open={open} onClick={toggle} />
+            </div>
+          </div>
+        )}
+        {/* "On this page" to the RIGHT of the lesson (very wide screens only).
+            Needs more room when the outline is open, so it appears later. */}
+        {onThisPage && (
+          <div className={`absolute inset-y-0 left-full ml-10 hidden w-52 ${open ? "2xl:block" : "xl:block"}`}>
+            <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto">
+              <OnThisPage variant="aside" />
             </div>
           </div>
         )}
