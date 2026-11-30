@@ -21,6 +21,10 @@
   --accent-soft: #e8eef7; /* light blue fill behind key ideas */
   --example-soft: #f3f0e8; /* light fill behind worked examples */
   --summary-soft: #e9f3ec; /* light green fill behind summaries */
+  --summary-line: #2f7d4a; /* green left line of summaries */
+  --warn-soft: #fbf1e3; /* light amber fill behind "Watch out" boxes */
+  --warn-line: #b4690e; /* amber left line of "Watch out" boxes */
+  --highlight: #c2512b; /* coral: the "new" part in figures (e.g. the thin strip) */
   color-scheme: light; /* tells the browser to draw scrollbars/inputs in light mode */
 }
 
@@ -35,6 +39,10 @@
   --accent-soft: #1d2735;
   --example-soft: #24221d;
   --summary-soft: #1b2a20;
+  --summary-line: #6cc08a;
+  --warn-soft: #2b2217;
+  --warn-line: #e0a458;
+  --highlight: #e8825f;
   color-scheme: dark;
 }
 
@@ -49,6 +57,10 @@
   --color-accent-soft: var(--accent-soft);
   --color-example-soft: var(--example-soft);
   --color-summary-soft: var(--summary-soft);
+  --color-summary-line: var(--summary-line);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  --color-highlight: var(--highlight);
   /* System fonts: load instantly and need no download (works everywhere, also in China) */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
@@ -130,4 +142,54 @@ body {
   .lesson { font-size: 1rem; line-height: 1.6; }
   .lesson h1 { font-size: 1.3rem; }
   .lesson h2 { font-size: 1.15rem; }
+}
+
+/* ---------- Tables inside lessons (e.g. the formula table) ---------- */
+/* The table scrolls sideways on its own if it is wider than the screen */
+.lesson table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 0.95em;
+}
+.lesson th,
+.lesson td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.lesson th {
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  font-weight: 600;
+  background: var(--surface);
+}
+
+/* ---------- Quotes inside lessons (used for "the one question" lines) ---------- */
+.lesson blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 0 0 1rem;
+  color: var(--foreground);
+}
+
+/* ---------- Inline code / small labels ---------- */
+.lesson code {
+  font-size: 0.9em;
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* h3 headings are also jump targets (they get ids too) */
+.lesson h3 { scroll-margin-top: 5rem; }
+
+/* On very small screens: tighter table cells */
+@media (max-width: 280px) {
+  .lesson th,
+  .lesson td { padding: 0.25rem 0.4rem; }
 }
