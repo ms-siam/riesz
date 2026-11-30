@@ -1,0 +1,135 @@
+{/*
+  SAMPLE LESSON: shows how a lesson file works.
+  Replace this text with the full lesson when you write it.
+
+  Rules:
+  - Normal text, **bold**, lists and ## headings are plain Markdown.
+  - Inline math:  $F'(x) = f(x)$
+  - Block math:   $$ \int 2x \, dx = x^2 + C $$
+  - Blocks: <KeyIdea>, <Example> (with <Solution> inside), <Summary>
+  - Comments like this one are invisible on the website.
+*/}
+
+# Indefinite integrals
+
+## First, what is a derivative?
+
+A derivative tells us **how quickly a function changes** at a single point. For example, if
+
+$$
+f(x) = x^2 \qquad\text{then}\qquad f'(x) = 2x,
+$$
+
+so at $x = 3$ the rate of change is $2 \cdot 3 = 6$.
+
+## Going backwards: the antiderivative
+
+An antiderivative does the reverse. We know the **rate of change**(the derivative), and we ask: what was the original function?
+
+$$
+\begin{aligned}
+\text{Derivative is:}\quad
+\color{#3B82F6}{\text{Function}}
+&\longrightarrow
+\color{#16A34A}{\text{Rate}}
+\\[1.2em]
+\text{Antiderivative is:}\quad
+\color{#16A34A}{\text{Rate}}
+&\longrightarrow
+\color{#3B82F6}{\text{Function}}
+\end{aligned}
+$$
+
+So, if
+$$ 
+f(x) = x^3 \quad\longrightarrow\quad\text{original f(x)}
+$$
+$$ 
+f'(x) = x^3 \quad\longrightarrow\quad\text{Rate}
+$$
+
+then 
+$$
+f'(x) \text{ is derivative of }f(x)
+$$
+
+But Reverse the word and functions,
+
+$$
+f(x) \text{ is antiderivative of }f'(x)
+$$
+
+So, 
+$$
+f'(x) \text{ is the derivative}
+$$
+And we are getting the function which is, $f(x)$
+
+$$
+\begin{aligned}
+F(x)
+&\xrightarrow{\text{forward}}
+F'(x)
+&&(\text{function} \rightarrow \text{derivative})
+\\[1.5em]
+F(x)
+&\xleftarrow[\text{backward}]{}
+F'(x)
+&&(\text{function} \leftarrow \text{derivative})
+\end{aligned}
+$$
+
+Let's say, 
+$$
+f(x)=cosx
+$$
+Now if i ask you, **'whose'** derivative is $cosx$? So $cosx$ is the rate of change (the derivative) we are asking who is that original function?
+
+We Know?,
+$$
+\frac{d}{dx}(\sin x) = cos x
+$$
+Let's say, 
+$$
+F(x) = sinx
+$$
+
+So the answer is: $F(x)$'s derivative is cosx! $sinx$ was the original function, whose derivative is $cosx$.
+
+This means, We are asking and going **Backwards** towards the original function.
+
+$$
+F'(x) = cosx
+$$
+
+Instead of saying, Whose derivative is $cosx$? 
+
+We say, What is the **Antiderivative** of $cosx$? This means, what is the original function?
+
+<KeyIdea title="Antiderivative">
+
+A function $F(x)$ is called an **antiderivative** of $f(x)$ if
+
+$$
+F'(x) = f(x).
+$$
+
+</KeyIdea>
+
+<Example title="Whose derivative is cos x?">
+
+Find an antiderivative of $f(x) = \cos x$.
+
+<Solution>
+
+We know that $\dfrac{d}{dx}(\sin x) = \cos x$. So $F(x) = \sin x$ is an antiderivative of $\cos x$.
+
+</Solution>
+
+</Example>
+
+<Summary>
+
+Derivative: function → rate of change. Antiderivative: rate of change → function.
+
+</Summary>
