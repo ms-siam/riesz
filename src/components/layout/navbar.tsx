@@ -16,6 +16,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 // The links in the navbar. Add a new page here to show it in the menu.
 const NAV_LINKS = [
   { href: "/courses", label: "Courses" },
+  { href: "/problems", label: "Problems" },
   { href: "/about", label: "About" },
 ];
 
