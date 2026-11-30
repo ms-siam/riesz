@@ -1,0 +1,107 @@
+{/*
+  Problems · Indefinite integrals · Family 1: Direct
+  Each type is one <ProblemType> section. Its title and "Seen in" links
+  come from src/content/problems/topics.ts.
+*/}
+
+# Direct
+
+The easiest family: the function inside the integral is already in the formula table. No rewriting, no tricks: read the answer off the table.
+
+<ProblemType topic="indefinite-integrals" slug="direct-formula">
+
+<Recognise>
+
+The function matches one row of the [formula table](/courses/advanced-mathematics/indefinite-integrals/basic-formulas) exactly, maybe with a number in front:
+
+$$
+\int x^n\,dx, \quad \int \frac{1}{x}\,dx, \quad \int e^x\,dx, \quad \int \cos x\,dx, \quad \int \sec^2 x\,dx, \quad \int \frac{1}{1+x^2}\,dx, \ \dots
+$$
+
+</Recognise>
+
+<WhyItWorks>
+
+Every formula is a derivative read backwards. $\int \cos x\,dx = \sin x + C$ is just $(\sin x)' = \cos x$ said the other way round. So when the function is in the table, the antiderivative is already known.
+
+</WhyItWorks>
+
+<Method>
+
+1. Find the matching row in the table.
+2. Write its right-hand side, plus $C$.
+3. Check: take the derivative of your answer.
+
+</Method>
+
+<Example title="A power">
+
+$$
+\int x^{-3}\,dx
+$$
+
+<Solution>
+
+This is $x^n$ with $n = -3$, so the power rule applies (only $n = -1$ is excluded):
+
+$$
+\int x^{-3}\,dx = \frac{x^{-2}}{-2} + C = -\frac{1}{2x^2} + C
+$$
+
+Check: $\left(-\tfrac{1}{2}x^{-2}\right)' = x^{-3}$ ✓
+
+</Solution>
+
+</Example>
+
+### Practice
+
+<Problem n="1">
+
+$$
+\int \frac{1}{\sqrt{1-x^2}}\,dx
+$$
+
+<Hint>
+
+Look for a row with $\sqrt{1-x^2}$ in it.
+
+</Hint>
+
+<Answer>$\arcsin x + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int \sec x \tan x\,dx
+$$
+
+<Hint>
+
+Which function has derivative $\sec x \tan x$?
+
+</Hint>
+
+<Answer>$\sec x + C$</Answer>
+
+</Problem>
+
+<Problem n="3">
+
+$$
+\int 3\,dx
+$$
+
+<Hint>
+
+A constant: formula 1, $\int k\,dx = kx + C$.
+
+</Hint>
+
+<Answer>$3x + C$</Answer>
+
+</Problem>
+
+</ProblemType>
