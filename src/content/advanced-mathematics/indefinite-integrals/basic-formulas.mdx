@@ -1,0 +1,316 @@
+{/*
+  3.4 Indefinite integrals · Part 4 · Basic formulas
+  Formulas and exercises: Lecture 11, slides 6 and 7.
+  Note: in tables, write |x| as \lvert x \rvert (a plain | would split the table cell).
+*/}
+
+# Basic formulas
+
+<Goal>
+
+- The **10 basic formulas**, and why you don't need to memorise them blindly: each one is a derivative read backwards
+- Two **rules** for sums and constants
+- The **exercises from class**, with a hint telling you which formula to use
+
+**You need:** Parts 1 to 3.
+
+</Goal>
+
+<Recap>
+
+$\int f(x)\,dx = F(x) + C$ means $F'(x) = f(x)$. To **check** any answer, take its derivative: you must get back the function inside the integral.
+
+</Recap>
+
+## Every formula is a derivative read backwards
+
+You already know these derivatives. Read each one from right to left, and you get an integral formula.
+
+<Formulas title="Lecture 11">
+
+| # | Integral | Because |
+|---|---|---|
+| 1 | $\int k\,dx = kx + C$ ($k$ a constant) | $(kx)' = k$ |
+| 2 | $\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C$ ($n \neq -1$) | $\left(\dfrac{x^{n+1}}{n+1}\right)' = x^n$ |
+| 3 | $\int \dfrac{1}{x}\,dx = \ln\lvert x\rvert + C$ | $(\ln\lvert x\rvert)' = \dfrac{1}{x}$ |
+| 4 | $\int \dfrac{1}{1+x^2}\,dx = \arctan x + C$ | $(\arctan x)' = \dfrac{1}{1+x^2}$ |
+| 5 | $\int \dfrac{1}{\sqrt{1-x^2}}\,dx = \arcsin x + C$ | $(\arcsin x)' = \dfrac{1}{\sqrt{1-x^2}}$ |
+| 6 | $\int e^x\,dx = e^x + C$ | $(e^x)' = e^x$ |
+| 7 | $\int \cos x\,dx = \sin x + C$ | $(\sin x)' = \cos x$ |
+| 8 | $\int \sin x\,dx = -\cos x + C$ | $(-\cos x)' = \sin x$ |
+| 9 | $\int \sec^2 x\,dx = \tan x + C$ | $(\tan x)' = \sec^2 x$ |
+| 10 | $\int \sec x \tan x\,dx = \sec x + C$ | $(\sec x)' = \sec x \tan x$ |
+
+</Formulas>
+
+### The power rule in words
+
+Formula 2 is the one you will use most: **add 1 to the power, then divide by the new power.**
+
+$$
+\int x^3\,dx = \frac{x^4}{4} + C
+$$
+
+Why not for $n = -1$? Then the new power is $0$, and we would divide by $0$. That one case, $\int x^{-1}\,dx = \int \frac{1}{x}\,dx$, has its own answer: formula 3, $\ln\lvert x\rvert + C$.
+
+## Two rules
+
+These two rules let you break a big integral into small ones from the table.
+
+<KeyIdea title="Sums and constants">
+
+**Sum rule:** integrate a sum piece by piece.
+
+$$
+\int \big(f(x) \pm g(x)\big)\,dx = \int f(x)\,dx \pm \int g(x)\,dx
+$$
+
+**Constant rule:** a number in front can wait outside.
+
+$$
+\int k \cdot f(x)\,dx = k \int f(x)\,dx
+$$
+
+Why? Derivatives follow the same two rules: the derivative of a sum is the sum of the derivatives, and constants stay in front.
+
+</KeyIdea>
+
+<WatchOut title="There is no product rule here">
+
+$$
+\int f(x)\,g(x)\,dx \;\neq\; \int f(x)\,dx \cdot \int g(x)\,dx
+$$
+
+The same goes for fractions. If the function is a product or a fraction, **change its shape first**: multiply out, split, or rewrite, until it becomes a sum of things in the table. Exercises 2, 5, 6 and 7 below show how.
+
+</WatchOut>
+
+## Exercises from class
+
+For each one, try first. Open the **Hint** to see which formula or trick to use, then **Steps** if you are stuck.
+
+<Problem n="1" tag="Lecture 11">
+
+$$
+\int \sqrt{x}\,dx
+$$
+
+<Hint>
+
+There is no "square root" formula. Write the root as a **power**: $\sqrt{x} = x^{1/2}$. Then use formula 2.
+
+</Hint>
+
+<Steps>
+
+$$
+\int x^{1/2}\,dx = \frac{x^{1/2 + 1}}{1/2 + 1} + C = \frac{x^{3/2}}{3/2} + C = \frac{2}{3}x^{3/2} + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{2}{3}x^{3/2} + C$</Answer>
+
+</Problem>
+
+<Problem n="2" tag="Lecture 11">
+
+$$
+\int x\sqrt{x}\,dx
+$$
+
+<Hint>
+
+A product, but both pieces are powers of $x$. Combine them into **one** power: $x \cdot x^{1/2} = x^{3/2}$.
+
+</Hint>
+
+<Steps>
+
+$$
+x\sqrt{x} = x^{1} \cdot x^{1/2} = x^{3/2}
+$$
+
+$$
+\int x^{3/2}\,dx = \frac{x^{5/2}}{5/2} + C = \frac{2}{5}x^{5/2} + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{2}{5}x^{5/2} + C$</Answer>
+
+</Problem>
+
+<Problem n="3" tag="Lecture 11">
+
+$$
+\int (e^x - 4x)\,dx
+$$
+
+<Hint>
+
+A difference: use the sum rule, then formula 6 for $e^x$ and the power rule for $4x$.
+
+</Hint>
+
+<Steps>
+
+$$
+\int e^x\,dx - 4\int x\,dx = e^x - 4\cdot\frac{x^2}{2} + C = e^x - 2x^2 + C
+$$
+
+</Steps>
+
+<Answer>$e^x - 2x^2 + C$</Answer>
+
+</Problem>
+
+<Problem n="4" tag="Lecture 11">
+
+$$
+\int (x^2 - 2x + 5)\,dx
+$$
+
+<Hint>
+
+A polynomial: integrate term by term with the power rule. The constant $5$ uses formula 1.
+
+</Hint>
+
+<Steps>
+
+$$
+\int x^2\,dx - 2\int x\,dx + \int 5\,dx = \frac{x^3}{3} - 2\cdot\frac{x^2}{2} + 5x + C = \frac{x^3}{3} - x^2 + 5x + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{x^3}{3} - x^2 + 5x + C$</Answer>
+
+</Problem>
+
+<Problem n="5" tag="Lecture 11">
+
+$$
+\int \frac{1+x+x^2}{x(1+x^2)}\,dx
+$$
+
+<Hint>
+
+A fraction that isn't in the table. Look at the top: $1 + x + x^2 = (1 + x^2) + x$. Split the fraction into two, and each piece cancels into something from the table (formulas 3 and 4).
+
+</Hint>
+
+<Steps>
+
+Split the top into $(1 + x^2) + x$:
+
+$$
+\frac{1+x+x^2}{x(1+x^2)} = \frac{1+x^2}{x(1+x^2)} + \frac{x}{x(1+x^2)} = \frac{1}{x} + \frac{1}{1+x^2}
+$$
+
+Now both pieces are in the table:
+
+$$
+\int \frac{1}{x}\,dx + \int \frac{1}{1+x^2}\,dx = \ln\lvert x\rvert + \arctan x + C
+$$
+
+</Steps>
+
+<Answer>$\ln\lvert x\rvert + \arctan x + C$</Answer>
+
+</Problem>
+
+<Problem n="6" tag="Lecture 11">
+
+$$
+\int \tan^2 x\,dx
+$$
+
+<Hint>
+
+$\tan^2 x$ is not in the table, but $\sec^2 x$ is (formula 9). Use the identity $\tan^2 x = \sec^2 x - 1$.
+
+</Hint>
+
+<Steps>
+
+Where the identity comes from: divide $\sin^2 x + \cos^2 x = 1$ by $\cos^2 x$ to get $\tan^2 x + 1 = \sec^2 x$.
+
+$$
+\int \tan^2 x\,dx = \int (\sec^2 x - 1)\,dx = \tan x - x + C
+$$
+
+</Steps>
+
+<Answer>$\tan x - x + C$</Answer>
+
+</Problem>
+
+<Problem n="7" tag="Lecture 11">
+
+$$
+\int \frac{x^2}{1+x^2}\,dx
+$$
+
+<Hint>
+
+The top and the bottom look almost the same. **Add and subtract 1** on top, so the top becomes the bottom: $x^2 = (1 + x^2) - 1$.
+
+</Hint>
+
+<Steps>
+
+$$
+\frac{x^2}{1+x^2} = \frac{(1+x^2) - 1}{1+x^2} = 1 - \frac{1}{1+x^2}
+$$
+
+$$
+\int 1\,dx - \int \frac{1}{1+x^2}\,dx = x - \arctan x + C
+$$
+
+</Steps>
+
+<Answer>$x - \arctan x + C$</Answer>
+
+</Problem>
+
+<Problem n="8" tag="Lecture 11">
+
+$$
+\int \left(-\frac{\sec^2 x}{3}\right)dx
+$$
+
+<Hint>
+
+The $-\frac{1}{3}$ is a constant: take it outside (constant rule), then use formula 9.
+
+</Hint>
+
+<Steps>
+
+$$
+-\frac{1}{3}\int \sec^2 x\,dx = -\frac{1}{3}\tan x + C
+$$
+
+</Steps>
+
+<Answer>$-\dfrac{1}{3}\tan x + C$</Answer>
+
+</Problem>
+
+<GoFurther href="/problems/indefinite-integrals" title="Every type of indefinite integral problem">
+
+How to recognise each type, why the method works, and more practice. Exercises 1, 2 and 5 to 7 used the "rewrite first" tricks, which have their own page there.
+
+</GoFurther>
+
+<Summary>
+
+- Every formula in the table is a **derivative read backwards**, and you can always check by differentiating.
+- Break big integrals up with the **sum** and **constant** rules.
+- Not in the table? **Change its shape first**: roots into powers, split fractions, use an identity, add and subtract.
+
+**Next lesson:** 3.5 Substitution and integration by parts, for integrals that no rewrite can fix.
+
+</Summary>
