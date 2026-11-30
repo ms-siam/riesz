@@ -24,87 +24,78 @@ so at $x = 3$ the rate of change is $2 \cdot 3 = 6$.
 
 ## Going backwards: the antiderivative
 
-An antiderivative does the reverse. We know the **rate of change**(the derivative), and we ask: what was the original function?
+You already know how to take a **derivative**: start with a function, and find its rate of change.
+
+Now we ask the **opposite** question. Someone gives us the rate of change. Can we find the function it came from?
 
 $$
 \begin{aligned}
-\text{Derivative is:}\quad
-\color{#3B82F6}{\text{Function}}
+\text{Derivative:}\quad
+\color{#3B82F6}{\text{function}}
 &\longrightarrow
-\color{#16A34A}{\text{Rate}}
+\color{#16A34A}{\text{rate of change}}
 \\[1.2em]
-\text{Antiderivative is:}\quad
-\color{#16A34A}{\text{Rate}}
+\text{Antiderivative:}\quad
+\color{#16A34A}{\text{rate of change}}
 &\longrightarrow
-\color{#3B82F6}{\text{Function}}
+\color{#3B82F6}{\text{function}}
 \end{aligned}
 $$
 
-So, if
-$$ 
-f(x) = x^3 \quad\longrightarrow\quad\text{original f(x)}
-$$
-$$ 
-f'(x) = x^3 \quad\longrightarrow\quad\text{Rate}
-$$
+### A quick example
 
-then 
-$$
-f'(x) \text{ is derivative of }f(x)
-$$
-
-But Reverse the word and functions,
+Start with $x^3$. Its derivative is $3x^2$.
 
 $$
-f(x) \text{ is antiderivative of }f'(x)
+\color{#3B82F6}{x^3}
+\;\xrightarrow{\text{derivative}}\;
+\color{#16A34A}{3x^2}
 $$
 
-So, 
-$$
-f'(x) \text{ is the derivative}
-$$
-And we are getting the function which is, $f(x)$
+Now go the other way. If someone gives you $3x^2$ and asks *"Where did this come from?"*, the answer is $x^3$.
 
 $$
-\begin{aligned}
-f(x)
-&\xrightarrow{\text{forward}}
-f'(x)
-&&(\text{function} \rightarrow \text{derivative})
-\\[1.5em]
-f(x)
-&\xleftarrow[\text{backward}]{}
-f'(x)
-&&(\text{function} \leftarrow \text{derivative})
-\end{aligned}
+\color{#3B82F6}{x^3}
+\;\xleftarrow{\text{antiderivative}}\;
+\color{#16A34A}{3x^2}
 $$
 
-Let's say, 
-$$
-f(x)=cosx
-$$
-Now if i ask you, **'whose'** derivative is $cosx$? So $cosx$ is the rate of change (the derivative) we are asking who is that original function?
+We say: $x^3$ is an **antiderivative** of $3x^2$.
 
-We Know?,
-$$
-\frac{d}{dx}(\sin x) = cos x
-$$
-Let's say, 
-$$
-F(x) = sinx
-$$
+### It is just one question
 
-So the answer is: $F(x)$'s derivative is cosx! $sinx$ was the original function, whose derivative is $cosx$.
+To find an antiderivative, ask yourself:
 
-This means, We are asking and going **Backwards** towards the original function.
+> **Whose derivative is this?**
+
+Let's try it. **Whose derivative is $\cos x$?**
+
+We already know this derivative:
 
 $$
-F'(x) = cosx
+\frac{d}{dx}(\sin x) = \cos x
 $$
 
-Instead of saying, Whose derivative is $cosx$? 
+So the answer is $\sin x$. That means $\sin x$ is an antiderivative of $\cos x$.
 
-We say, What is the **Antiderivative** of $cosx$? This means, what is the original function?
+**Always check your answer:** take its derivative. If you get back what you started with, you are right.
+
+$$
+\frac{d}{dx}(\sin x) = \cos x \quad ✓
+$$
+
+### Giving them names
+
+In math we give these two functions names:
+
+- $f(x)$ is the function we are **given** (the rate of change).
+- $F(x)$, with a capital $F$, is the function we are **looking for** (the original).
+
+In our example, $f(x) = \cos x$ and $F(x) = \sin x$. The derivative of $F$ gives back $f$:
+
+$$
+F'(x) = f(x)
+$$
 
 <KeyIdea title="Antiderivative">
 
@@ -113,6 +104,8 @@ A function $F(x)$ is called an **antiderivative** of $f(x)$ if
 $$
 F'(x) = f(x).
 $$
+
+In words: $F$ is a function whose derivative is $f$.
 
 </KeyIdea>
 
