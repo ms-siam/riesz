@@ -1,0 +1,652 @@
+{/*
+  Problems · Indefinite integrals · Family 2: Rewrite first
+  Model page for every family: one <ProblemType> per type, each with
+  Recognise it → Why it works → Method → Example → Practice.
+  All answers were checked by differentiating them.
+*/}
+
+# Rewrite first
+
+The function is **not** in the formula table, but it is close. Change its **shape** (not its value) until it becomes a sum of things that are in the table. Then integrate piece by piece.
+
+There is no product rule and no quotient rule for integrals. That is why rewriting matters: products and fractions have to be turned into **sums** first.
+
+<ProblemType topic="indefinite-integrals" slug="split-sum">
+
+<Recognise>
+
+- There is a **+** or **−** between terms: $\int (x^2 - 2x + 5)\,dx$
+- A **number multiplies** a function: $\int 3\sec^2 x\,dx$, $\int -\frac{\sec^2 x}{3}\,dx$
+
+</Recognise>
+
+<WhyItWorks>
+
+Derivatives work term by term: $(F + G)' = F' + G'$, and a constant stays in front: $(kF)' = kF'$. Read backwards, integrals work term by term too:
+
+$$
+\int \big(f \pm g\big)\,dx = \int f\,dx \pm \int g\,dx, \qquad \int k f\,dx = k\int f\,dx
+$$
+
+</WhyItWorks>
+
+<Method>
+
+1. Split the integral at every $+$ and $-$.
+2. Move every constant out in front.
+3. Integrate each piece (each one should now be a table formula).
+4. Write **one** $+C$ at the end, not one per piece.
+
+</Method>
+
+<Example title="Three different pieces">
+
+$$
+\int \left(3x^2 - 4\cos x + \frac{2}{x}\right)dx
+$$
+
+<Solution>
+
+$$
+= 3\int x^2\,dx - 4\int \cos x\,dx + 2\int \frac{1}{x}\,dx
+= 3\cdot\frac{x^3}{3} - 4\sin x + 2\ln\lvert x\rvert + C
+$$
+
+$$
+= x^3 - 4\sin x + 2\ln\lvert x\rvert + C
+$$
+
+</Solution>
+
+</Example>
+
+### Practice
+
+<Problem n="1">
+
+$$
+\int \left(5e^x + \frac{1}{1+x^2}\right)dx
+$$
+
+<Hint>
+
+Two pieces: $5e^x$ (constant out, formula for $e^x$) and $\frac{1}{1+x^2}$ (arctan).
+
+</Hint>
+
+<Answer>$5e^x + \arctan x + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int \left(6x^5 - \frac{3}{x} + 2\sin x\right)dx
+$$
+
+<Hint>
+
+Power rule, $\ln\lvert x\rvert$, and $\sin x \to -\cos x$. Watch the signs.
+
+</Hint>
+
+<Steps>
+
+$$
+6\cdot\frac{x^6}{6} - 3\ln\lvert x\rvert + 2(-\cos x) + C = x^6 - 3\ln\lvert x\rvert - 2\cos x + C
+$$
+
+</Steps>
+
+<Answer>$x^6 - 3\ln\lvert x\rvert - 2\cos x + C$</Answer>
+
+</Problem>
+
+</ProblemType>
+
+<ProblemType topic="indefinite-integrals" slug="roots-to-powers">
+
+<Recognise>
+
+- A **root**: $\sqrt{x}$, $\sqrt[3]{x}$
+- A **power of $x$ on the bottom**: $\frac{1}{x^3}$
+- **Powers of $x$ multiplied or divided**: $x\sqrt{x}$, $\frac{1}{x^2\sqrt{x}}$
+
+</Recognise>
+
+<WhyItWorks>
+
+The power rule $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$ only understands the form $x^n$. Roots and fractions of $x$ **are** powers, just written differently. Rewrite them, and the power rule does the rest.
+
+</WhyItWorks>
+
+<Method>
+
+Rewrite with these rules, then use the power rule:
+
+| Written as | Rewrite as |
+|---|---|
+| $\sqrt{x}$ | $x^{1/2}$ |
+| $\sqrt[3]{x}$ | $x^{1/3}$ |
+| $\dfrac{1}{x^k}$ | $x^{-k}$ |
+| $x^a \cdot x^b$ | $x^{a+b}$ |
+| $\dfrac{x^a}{x^b}$ | $x^{a-b}$ |
+
+</Method>
+
+<WatchOut title="1/x is the exception">
+
+$\frac{1}{x} = x^{-1}$, and the power rule fails for $n = -1$ (you would divide by $0$). Use $\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$ instead.
+
+</WatchOut>
+
+<Example title="Everything into one power">
+
+$$
+\int \frac{1}{x^2\sqrt{x}}\,dx
+$$
+
+<Solution>
+
+The bottom is $x^2 \cdot x^{1/2} = x^{5/2}$, so the function is $x^{-5/2}$:
+
+$$
+\int x^{-5/2}\,dx = \frac{x^{-3/2}}{-3/2} + C = -\frac{2}{3}x^{-3/2} + C = -\frac{2}{3x\sqrt{x}} + C
+$$
+
+</Solution>
+
+</Example>
+
+### Practice
+
+<Problem n="1">
+
+$$
+\int \sqrt[3]{x}\,dx
+$$
+
+<Hint>
+
+$\sqrt[3]{x} = x^{1/3}$. Add 1 to the power: $\frac{1}{3} + 1 = \frac{4}{3}$.
+
+</Hint>
+
+<Answer>$\dfrac{3}{4}x^{4/3} + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int \frac{1}{x^3}\,dx
+$$
+
+<Hint>
+
+$\frac{1}{x^3} = x^{-3}$. The new power is $-2$.
+
+</Hint>
+
+<Answer>$-\dfrac{1}{2x^2} + C$</Answer>
+
+</Problem>
+
+<Problem n="3">
+
+$$
+\int \frac{x^2 + \sqrt{x}}{x}\,dx
+$$
+
+<Hint>
+
+Two tricks at once: split the fraction (each top term over $x$), then write each piece as a power.
+
+</Hint>
+
+<Steps>
+
+$$
+\frac{x^2}{x} + \frac{x^{1/2}}{x} = x + x^{-1/2}
+$$
+
+$$
+\int \left(x + x^{-1/2}\right)dx = \frac{x^2}{2} + \frac{x^{1/2}}{1/2} + C = \frac{x^2}{2} + 2\sqrt{x} + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{x^2}{2} + 2\sqrt{x} + C$</Answer>
+
+</Problem>
+
+</ProblemType>
+
+<ProblemType topic="indefinite-integrals" slug="expand-brackets">
+
+<Recognise>
+
+- **Brackets multiplied together**: $(2x - 3)(x + 4)$, $\sqrt{x}\,(x - 1)$
+- **A bracket to a small power**: $(x + 1)^2$, $(x^2 + 1)^2$
+
+</Recognise>
+
+<WhyItWorks>
+
+There is no product rule for integrals: $\int f g\,dx$ is **not** $\int f\,dx \cdot \int g\,dx$. But once you multiply the brackets out, you have a sum of powers of $x$, and each power is easy.
+
+</WhyItWorks>
+
+<Method>
+
+1. Multiply out the brackets.
+2. Collect like terms.
+3. Integrate term by term (and use [roots to powers](#roots-to-powers) if roots appear).
+
+</Method>
+
+<Example title="A squared bracket">
+
+$$
+\int (x + 1)^2\,dx
+$$
+
+<Solution>
+
+$$
+(x + 1)^2 = x^2 + 2x + 1
+$$
+
+$$
+\int (x^2 + 2x + 1)\,dx = \frac{x^3}{3} + x^2 + x + C
+$$
+
+</Solution>
+
+</Example>
+
+<WatchOut title="Don't just raise the power of the bracket">
+
+$\int (x^2 + 1)^2\,dx$ is **not** $\frac{(x^2+1)^3}{3}$. Check by differentiating: the chain rule gives an extra $2x$ that isn't in the question. Expand first.
+
+</WatchOut>
+
+### Practice
+
+<Problem n="1">
+
+$$
+\int \sqrt{x}\,(x - 1)\,dx
+$$
+
+<Hint>
+
+Multiply $\sqrt{x}$ into the bracket: $x^{1/2}\cdot x = x^{3/2}$.
+
+</Hint>
+
+<Steps>
+
+$$
+\sqrt{x}\,(x - 1) = x^{3/2} - x^{1/2}
+$$
+
+$$
+\int \left(x^{3/2} - x^{1/2}\right)dx = \frac{2}{5}x^{5/2} - \frac{2}{3}x^{3/2} + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{2}{5}x^{5/2} - \dfrac{2}{3}x^{3/2} + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int (2x - 3)(x + 4)\,dx
+$$
+
+<Hint>
+
+Expand: $(2x - 3)(x + 4) = 2x^2 + 5x - 12$.
+
+</Hint>
+
+<Answer>$\dfrac{2}{3}x^3 + \dfrac{5}{2}x^2 - 12x + C$</Answer>
+
+</Problem>
+
+</ProblemType>
+
+<ProblemType topic="indefinite-integrals" slug="split-fraction">
+
+<Recognise>
+
+A **fraction** with **several terms on top**, and a bottom that each top term can be divided by (or cancel with):
+
+$$
+\int \frac{x^2 + 3x - 1}{x}\,dx, \qquad \int \frac{1 + x + x^2}{x(1 + x^2)}\,dx
+$$
+
+</Recognise>
+
+<WhyItWorks>
+
+$\frac{a + b}{c} = \frac{a}{c} + \frac{b}{c}$. Each smaller fraction simplifies (powers cancel, or a factor cancels) into something from the table. One hard fraction becomes several easy pieces.
+
+</WhyItWorks>
+
+<Method>
+
+1. Write each top term over the bottom.
+2. Simplify each piece. Sometimes you first need to **regroup the top** so a piece matches a factor of the bottom.
+3. Integrate term by term.
+
+</Method>
+
+<Example title="Divide each term">
+
+$$
+\int \frac{x^2 + 3x - 1}{x}\,dx
+$$
+
+<Solution>
+
+$$
+\frac{x^2}{x} + \frac{3x}{x} - \frac{1}{x} = x + 3 - \frac{1}{x}
+$$
+
+$$
+\int \left(x + 3 - \frac{1}{x}\right)dx = \frac{x^2}{2} + 3x - \ln\lvert x\rvert + C
+$$
+
+</Solution>
+
+</Example>
+
+### Practice
+
+<Problem n="1" tag="Lecture 11">
+
+$$
+\int \frac{1 + x + x^2}{x(1 + x^2)}\,dx
+$$
+
+<Hint>
+
+Regroup the top as $(1 + x^2) + x$, so each piece cancels with one factor of the bottom.
+
+</Hint>
+
+<Steps>
+
+$$
+\frac{(1 + x^2) + x}{x(1 + x^2)} = \frac{1}{x} + \frac{1}{1 + x^2}
+$$
+
+$$
+\int \left(\frac{1}{x} + \frac{1}{1 + x^2}\right)dx = \ln\lvert x\rvert + \arctan x + C
+$$
+
+</Steps>
+
+<Answer>$\ln\lvert x\rvert + \arctan x + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int \frac{2x^3 - \sqrt{x}}{x^2}\,dx
+$$
+
+<Hint>
+
+Split, then write each piece as a power: $\frac{2x^3}{x^2} = 2x$ and $\frac{x^{1/2}}{x^2} = x^{-3/2}$.
+
+</Hint>
+
+<Steps>
+
+$$
+\int \left(2x - x^{-3/2}\right)dx = x^2 - \frac{x^{-1/2}}{-1/2} + C = x^2 + \frac{2}{\sqrt{x}} + C
+$$
+
+</Steps>
+
+<Answer>$x^2 + \dfrac{2}{\sqrt{x}} + C$</Answer>
+
+</Problem>
+
+</ProblemType>
+
+<ProblemType topic="indefinite-integrals" slug="add-subtract">
+
+<Recognise>
+
+A fraction whose **top looks almost like its bottom**, but you can't split it directly:
+
+$$
+\int \frac{x^2}{1 + x^2}\,dx, \qquad \int \frac{x^4}{1 + x^2}\,dx, \qquad \int \frac{x}{x + 1}\,dx
+$$
+
+</Recognise>
+
+<WhyItWorks>
+
+Adding and subtracting the same number changes nothing: $x^2 = (1 + x^2) - 1$. But now the top **contains the bottom**, and that part cancels to $1$. What's left is a small fraction from the table.
+
+</WhyItWorks>
+
+<Method>
+
+1. Ask: what do I add to the top to make it equal the bottom (or a multiple of it)?
+2. Add it, and subtract it straight away.
+3. Split the fraction, cancel, integrate.
+
+</Method>
+
+<Example title="Lecture 11, Exercise 7">
+
+$$
+\int \frac{x^2}{1 + x^2}\,dx
+$$
+
+<Solution>
+
+$$
+\frac{x^2}{1 + x^2} = \frac{(1 + x^2) - 1}{1 + x^2} = 1 - \frac{1}{1 + x^2}
+$$
+
+$$
+\int \left(1 - \frac{1}{1 + x^2}\right)dx = x - \arctan x + C
+$$
+
+</Solution>
+
+</Example>
+
+### Practice
+
+<Problem n="1">
+
+$$
+\int \frac{x^4}{1 + x^2}\,dx
+$$
+
+<Hint>
+
+Subtract and add 1: $x^4 = (x^4 - 1) + 1$, and $x^4 - 1 = (x^2 - 1)(x^2 + 1)$.
+
+</Hint>
+
+<Steps>
+
+$$
+\frac{x^4}{1 + x^2} = \frac{(x^2 - 1)(x^2 + 1) + 1}{1 + x^2} = x^2 - 1 + \frac{1}{1 + x^2}
+$$
+
+$$
+\int \left(x^2 - 1 + \frac{1}{1 + x^2}\right)dx = \frac{x^3}{3} - x + \arctan x + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{x^3}{3} - x + \arctan x + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int \frac{x}{x + 1}\,dx
+$$
+
+<Hint>
+
+$x = (x + 1) - 1$. You'll also need $\int \frac{1}{x+1}\,dx = \ln\lvert x + 1\rvert + C$ (check it: its derivative is $\frac{1}{x+1}$).
+
+</Hint>
+
+<Steps>
+
+$$
+\frac{x}{x + 1} = \frac{(x + 1) - 1}{x + 1} = 1 - \frac{1}{x + 1}
+$$
+
+$$
+\int \left(1 - \frac{1}{x + 1}\right)dx = x - \ln\lvert x + 1\rvert + C
+$$
+
+</Steps>
+
+<Answer>$x - \ln\lvert x + 1\rvert + C$</Answer>
+
+</Problem>
+
+</ProblemType>
+
+<ProblemType topic="indefinite-integrals" slug="trig-identity">
+
+<Recognise>
+
+A trig function that is **not in the table**, usually squared, or a trig fraction that might simplify:
+
+$$
+\int \tan^2 x\,dx, \qquad \int \cot^2 x\,dx, \qquad \int \sin^2\!\frac{x}{2}\,dx, \qquad \int \frac{\cos 2x}{\cos x - \sin x}\,dx
+$$
+
+</Recognise>
+
+<WhyItWorks>
+
+The table has $\sec^2 x$, $\csc^2 x$, $\sin x$ and $\cos x$, but not their "neighbours". An identity swaps a neighbour for something in the table, without changing the value.
+
+</WhyItWorks>
+
+<Method>
+
+Pick the identity that leads to the table:
+
+| You see | Use |
+|---|---|
+| $\tan^2 x$ | $\sec^2 x - 1$ |
+| $\cot^2 x$ | $\csc^2 x - 1$ |
+| $\sin^2 \frac{x}{2}$ | $\dfrac{1 - \cos x}{2}$ |
+| $\cos^2 \frac{x}{2}$ | $\dfrac{1 + \cos x}{2}$ |
+| $\cos 2x$ | $\cos^2 x - \sin^2 x = (\cos x - \sin x)(\cos x + \sin x)$ |
+
+(The first two come from dividing $\sin^2 x + \cos^2 x = 1$ by $\cos^2 x$ or by $\sin^2 x$.)
+
+</Method>
+
+<Example title="cot²x">
+
+$$
+\int \cot^2 x\,dx
+$$
+
+<Solution>
+
+$$
+\int (\csc^2 x - 1)\,dx = -\cot x - x + C
+$$
+
+because $(\cot x)' = -\csc^2 x$, so $\int \csc^2 x\,dx = -\cot x + C$.
+
+</Solution>
+
+</Example>
+
+### Practice
+
+<Problem n="1" tag="Lecture 11">
+
+$$
+\int \tan^2 x\,dx
+$$
+
+<Hint>
+
+$\tan^2 x = \sec^2 x - 1$, and $\int \sec^2 x\,dx = \tan x + C$.
+
+</Hint>
+
+<Answer>$\tan x - x + C$</Answer>
+
+</Problem>
+
+<Problem n="2">
+
+$$
+\int \sin^2\!\frac{x}{2}\,dx
+$$
+
+<Hint>
+
+Half-angle: $\sin^2 \frac{x}{2} = \frac{1 - \cos x}{2}$. Now it's a sum with a constant in front.
+
+</Hint>
+
+<Steps>
+
+$$
+\int \frac{1 - \cos x}{2}\,dx = \frac{1}{2}\int (1 - \cos x)\,dx = \frac{x}{2} - \frac{\sin x}{2} + C
+$$
+
+</Steps>
+
+<Answer>$\dfrac{x - \sin x}{2} + C$</Answer>
+
+</Problem>
+
+<Problem n="3">
+
+$$
+\int \frac{\cos 2x}{\cos x - \sin x}\,dx
+$$
+
+<Hint>
+
+Factor $\cos 2x = (\cos x - \sin x)(\cos x + \sin x)$, then cancel.
+
+</Hint>
+
+<Steps>
+
+$$
+\frac{(\cos x - \sin x)(\cos x + \sin x)}{\cos x - \sin x} = \cos x + \sin x
+$$
+
+$$
+\int (\cos x + \sin x)\,dx = \sin x - \cos x + C
+$$
+
+</Steps>
+
+<Answer>$\sin x - \cos x + C$</Answer>
+
+</Problem>
+
+</ProblemType>
