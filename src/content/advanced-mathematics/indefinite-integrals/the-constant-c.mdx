@@ -1,0 +1,192 @@
+{/*
+  3.4 Indefinite integrals · Part 2 · The constant C
+  Explanations: from the notebook. Problems: Lecture 11, slides 3 and 4.
+*/}
+
+# The constant C
+
+<Goal>
+
+- Why every function has **infinitely many** antiderivatives
+- Why we write **$+C$**, and when you must (and must not) write it
+- How to pick **one** answer when the problem gives you a point
+
+**You need:** Part 1, antiderivatives.
+
+</Goal>
+
+<Recap>
+
+$F(x)$ is an antiderivative of $f(x)$ when $F'(x) = f(x)$. To find it, ask: **whose derivative is this?**
+
+</Recap>
+
+## One function, many answers
+
+Let's say $f(x) = 2x$. What is an antiderivative of $f(x)$?
+
+$$
+F(x) = x^2
+$$
+
+Check: is $F'(x) = f(x)$? Yes, $F'(x) = 2x$ ✓
+
+Now, what if I gave you this one?
+
+$$
+F(x) = x^2 + 5 \qquad\Longrightarrow\qquad F'(x) = 2x
+$$
+
+The derivative is **also** $2x$. So $x^2 + 5$ is an antiderivative of $2x$ too.
+
+Why? When we take the derivative of a function, the **constant becomes zero**. The $5$ disappears. So would $-3$, $100$ or $\pi$:
+
+$$
+(x^2 + 5)' = 2x, \qquad (x^2 - 3)' = 2x, \qquad (x^2 + \pi)' = 2x
+$$
+
+So if someone asks you *"whose derivative is $2x$?"*, will you say only $x^2$? We just saw that $x^2 + 5$ works too. There are **infinitely many** functions whose derivative is $2x$.
+
+They all have the same derivative because **the derivative of a constant is zero**.
+
+## So we write +C
+
+To include all of them at once, we write
+
+$$
+F(x) = x^2 + C
+$$
+
+where $C$ is an **arbitrary constant**: it can be any real number.
+
+<KeyIdea title="All antiderivatives">
+
+If $F(x)$ is one antiderivative of $f(x)$, then **all** antiderivatives of $f(x)$ are
+
+$$
+F(x) + C, \qquad C \text{ any real number}.
+$$
+
+So whenever we find *all* antiderivatives, or ask *"whose derivative is $f(x)$?"*, we add $+C$.
+
+</KeyIdea>
+
+<WatchOut title={'"an" or "all"? Read the question'}>
+
+- **Find an antiderivative** of $4x^3$ → $x^4$. No $+C$: they asked for **one**.
+- **Find all antiderivatives** of $4x^3$ → $x^4 + C$. With $+C$: they asked for **every** one.
+
+Forgetting $+C$ when the question says "all" costs marks.
+
+</WatchOut>
+
+### Problems
+
+<Problem n="1" title="Find all the antiderivatives" tag="Lecture 11">
+
+1. $f(x) = 2x$
+2. $f(x) = \sin x$
+3. $f(x) = 2x + \sin x$
+
+<Hint>
+
+You found **one** antiderivative of each in Part 1. "All" means: add $+C$.
+
+</Hint>
+
+<Answer>
+
+1. $x^2 + C$
+2. $-\cos x + C$
+3. $x^2 - \cos x + C$
+
+</Answer>
+
+</Problem>
+
+## Picking one C
+
+$+C$ gives a whole **family** of answers. On a graph, they are all the same curve, just moved up or down. Every value of $C$ is a different curve.
+
+Sometimes the problem gives you one extra fact, like a point the curve must pass through. That fact picks exactly **one** curve from the family. Drag $C$ below and find the curve $y = x^3 + C$ that passes through the point $(1, -1)$:
+
+<CurveFamily />
+
+The method is always the same two steps:
+
+1. Find **all** antiderivatives (with $+C$).
+2. Put the given point in, and solve for $C$.
+
+<Example title="Lecture 11, Example 1">
+
+Find an antiderivative of $f(x) = \sin x$ that satisfies $F(0) = 3$.
+
+<Solution>
+
+**Step 1. All antiderivatives.** Whose derivative is $\sin x$? It is $-\cos x$. So
+
+$$
+F(x) = -\cos x + C
+$$
+
+**Step 2. Use $F(0) = 3$.** Put $x = 0$ in:
+
+$$
+F(0) = -\cos 0 + C = -1 + C
+$$
+
+This must equal $3$:
+
+$$
+-1 + C = 3 \quad\Longrightarrow\quad C = 4
+$$
+
+**Answer:** $F(x) = -\cos x + 4$
+
+Check: $F'(x) = \sin x$ ✓ and $F(0) = -1 + 4 = 3$ ✓
+
+</Solution>
+
+</Example>
+
+<Example title="Lecture 11, Example 2">
+
+Find the curve whose slope at the point $(x, y)$ is $3x^2$, if the curve passes through the point $(1, -1)$.
+
+<Solution>
+
+The **slope** of a curve is its **derivative**. So the question says: $y' = 3x^2$. Whose derivative is $3x^2$?
+
+**Step 1. All antiderivatives.**
+
+$$
+y = x^3 + C
+$$
+
+**Step 2. Use the point $(1, -1)$:** $x = 1$, $y = -1$.
+
+$$
+-1 = 1^3 + C \quad\Longrightarrow\quad C = -2
+$$
+
+**Answer:** $y = x^3 - 2$. This is the green curve in the graph above when you set $C = -2$.
+
+</Solution>
+
+</Example>
+
+<WatchOut title="Find C last">
+
+Always write $+C$ **first**, then use the point. If you drop $+C$ too early, there is nothing left to solve for.
+
+</WatchOut>
+
+<Summary>
+
+- Constants disappear when you take a derivative, so every function has **infinitely many** antiderivatives: $F(x) + C$.
+- "Find **an**" → one answer, no $+C$. "Find **all**" → $+C$.
+- A given point picks one $C$: integrate first, then put the point in.
+
+**Next:** why is "finding all antiderivatives" called **integration**, and where does the symbol $\int$ come from?
+
+</Summary>
