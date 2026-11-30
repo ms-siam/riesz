@@ -1,0 +1,202 @@
+{/*
+  3.4 Indefinite integrals · Part 3 · Why it's called an integral
+  Explanations: from the notebook (pages "What the word Integration means"
+  to "The Conclusion"). Problems: Lecture 11, slide 5.
+*/}
+
+# Why it's called an integral
+
+<Goal>
+
+- What the word **integration** means
+- Where the symbol $\int f(x)\,dx$ comes from, and what each piece means
+- **Why** the area under a curve is an antiderivative, so finding an integral and finding an antiderivative are the same job
+
+**You need:** Parts 1 and 2.
+
+</Goal>
+
+## What does "integration" mean?
+
+Integration means **adding up tiny pieces**. Or simply: **adding up**.
+
+To see why we need it, here is the problem it was invented for.
+
+## The problem: area under a curve
+
+Suppose we want to find the **area under a curve**, but we don't know a formula for that shape. It isn't a rectangle, a triangle or a circle.
+
+However, we **do** know the formula for a rectangle:
+
+$$
+\text{Area} = \text{width} \times \text{height}
+$$
+
+## The solution: tiny rectangles
+
+We slice the area under the curve into **thin rectangles**. If they are very thin, the top of each one is almost flat, and the rectangles fill the area almost perfectly.
+
+Let's say our function is $f(x) = 2x$, and we want the area from $0$ to $x$. For each tiny rectangle:
+
+- its **height** is the value of the function: $y = f(x) = 2x$
+- its **width** is a tiny step along the x-axis: how far it moved to the right from the previous rectangle. We call it $\Delta x$, and when it is tiny, $dx$.
+- so its **area** is $f(x) \cdot dx$
+
+Try it. Choose how many rectangles to use, as many as you like, and watch the sum get closer to the exact area:
+
+<RectanglesGraph />
+
+## Writing it down
+
+If we add up the areas of **all** those tiny rectangles, we get the area under the curve of $f(x) = 2x$.
+
+**Sum up** the areas of all the tiny rectangles, each one $2x \cdot dx$ (height × width).
+
+Leibniz chose a **stretched S**, $\int$, for "**s**um" to represent this adding up. So we write it as
+
+$$
+\int 2x \, dx
+$$
+
+We say: "the **integral of $2x$** with respect to $x$".
+
+| Piece | Name | What it means |
+|---|---|---|
+| $\int$ | integral sign | "add up" (a stretched S for **s**um) |
+| $2x$ | integrand | the **height** of each tiny rectangle |
+| $dx$ | | the tiny **width**; it also tells you the variable is $x$ |
+
+But adding up infinitely many tiny rectangles one by one is **impossible by hand**. So we look at the area in a different way.
+
+## Area as a function
+
+Let's call the total area under the curve, from $0$ up to a point $x$, the **Area**, $A$.
+
+<AreaStripFigure />
+
+Remember how areas work: a rectangle's area depends on its sides, a triangle's area is $\frac{1}{2} \cdot \text{base} \cdot \text{height}$. If we change the sides, the area changes. In the same way, if we change $x$, the area under the curve changes. So the area is a **function** of $x$:
+
+$$
+\text{Area} = A(x)
+$$
+
+Now watch it grow:
+
+- The area up to the point $x$ is $A$.
+- We move a tiny step to the right, adding a width of $dx$.
+- The extra piece is a thin strip: height $f(x)$, width $dx$. Its area is $f(x)\,dx$.
+- So the new area is $A + f(x)\,dx$.
+
+## How fast does the area grow?
+
+If we want to find the **rate of growth** of the area:
+
+$$
+\text{Rate of growth of the area} = \frac{\text{change in area}}{\text{change in } x}
+= \frac{\big(A + f(x)\,dx\big) - A}{dx}
+= \frac{f(x)\,dx}{dx}
+= f(x)
+$$
+
+So the rate at which the area grows is $f(x)$.
+
+We know a **rate of change** is simply a **derivative**. Therefore, the derivative of the area is $f(x)$:
+
+$$
+A'(x) = f(x)
+$$
+
+(The strip is not a perfect rectangle: its top is slightly slanted. But the thinner $dx$ gets, the less that matters, and as $dx$ shrinks towards zero the rate becomes exactly $f(x)$.)
+
+## The area is an antiderivative
+
+If the derivative of the Area is $f(x)$, we can ask the question from Part 1:
+
+> **Whose derivative is $f(x)$?**
+
+Swap the words "function" and "Area", because the Area **is** a function:
+
+1. The derivative of the Area is $f(x)$: $\quad A'(x) = f(x)$
+2. Which function's derivative is $f(x)$? The Area's. So **the Area is an antiderivative of $f(x)$**.
+
+That is exactly the definition from Part 1: $F$ is an antiderivative of $f$ when $F'(x) = f(x)$. Here $F$ is $A$.
+
+<KeyIdea title="The connection">
+
+**Integration** is adding up tiny pieces to find a total. An **antiderivative** is the function that gives you that total.
+
+So **finding an integral and finding an antiderivative are the same math.** That's why we write all antiderivatives of $f$ with the integral sign:
+
+$$
+\int f(x)\,dx = F(x) + C \qquad\text{where } F'(x) = f(x).
+$$
+
+This is called the **indefinite integral** of $f$. "Indefinite" because of the $+C$: the answer is a whole family, not one number.
+
+</KeyIdea>
+
+This is also why we never add up the rectangles by hand: one antiderivative does all of that adding in a single step. Look back at the graph: the "exact area" box is just the antiderivative ($x^2$ for $2x$) with your $x$ put in.
+
+The full story of area, with numbers at both ends of the interval ($\int_a^b$), comes in lesson **4.1 Definite integrals**. Here we only need the idea.
+
+## Problems
+
+Same questions as Part 2, now in integral notation.
+
+<Problem n="1" tag="Lecture 11">
+
+$$
+\int 2x \, dx
+$$
+
+<Hint>
+
+$\int 2x\,dx$ means: all antiderivatives of $2x$. Whose derivative is $2x$?
+
+</Hint>
+
+<Answer>$x^2 + C$</Answer>
+
+</Problem>
+
+<Problem n="2" tag="Lecture 11">
+
+$$
+\int \sin x \, dx
+$$
+
+<Hint>
+
+Whose derivative is $\sin x$? Watch the sign.
+
+</Hint>
+
+<Answer>$-\cos x + C$</Answer>
+
+</Problem>
+
+<Problem n="3" tag="Lecture 11">
+
+$$
+\int (2x + \sin x) \, dx
+$$
+
+<Hint>
+
+A sum: do each piece, add the results, and write **one** $+C$ at the end.
+
+</Hint>
+
+<Answer>$x^2 - \cos x + C$</Answer>
+
+</Problem>
+
+<Summary>
+
+- Integration = **adding up tiny pieces** (rectangles $f(x)\,dx$), written $\int f(x)\,dx$.
+- The area $A(x)$ grows at the rate $f(x)$, so $A'(x) = f(x)$: the area **is an antiderivative**.
+- So $\int f(x)\,dx = F(x) + C$: finding an integral **is** finding an antiderivative.
+
+**Next:** a table of ready-made antiderivatives, so you don't have to guess every time.
+
+</Summary>
