@@ -3,18 +3,34 @@
 // The course outline lives here. This is the ONLY file you edit
 // to add a chapter or a lesson to the menu.
 //
-// To publish a lesson:
+// To publish a lesson WITHOUT parts (one page):
 //   1. Write the lesson file:  src/content/<course-slug>/<lesson-slug>.mdx
 //   2. Set `ready: true` for that lesson below.
-// Lessons with `ready: false` show as "Coming soon" and are not clickable.
+//
+// To publish a lesson WITH parts (several pages, any number):
+//   1. Give the lesson a `parts` list (see 3.4 below as an example).
+//   2. Write one file per part:
+//        src/content/<course-slug>/<lesson-slug>/<part-slug>.mdx
+//   3. Set `ready: true` on the lesson AND on each finished part.
+//
+// Anything with `ready: false` shows as "Soon" and is not clickable.
 // ---------------------------------------------------------------
 
 // The shape of one lesson in the outline
+export type Part = {
+  slug: string; // URL part and .mdx file name, e.g. "antiderivatives"
+  title: string; // shown in menus, e.g. "Antiderivatives"
+  description: string; // one line shown on the lesson's overview page
+  ready: boolean; // true = the .mdx file exists and the part is public
+};
+
 export type Lesson = {
   number: string; // the label shown before the title, e.g. "3.4"
   title: string; // the lesson title shown in menus
   slug: string; // the URL part and the .mdx file name, e.g. "indefinite-integrals"
   ready: boolean; // true = the .mdx file exists and the lesson is public
+  parts?: Part[]; // optional: split a long lesson into several pages (any number)
+  description?: string; // optional: one line shown at the top of the lesson overview
 };
 
 // The shape of one chapter (a group of lessons)
@@ -70,8 +86,42 @@ export const courses: Course[] = [
           { number: "3.1", title: "The mean value theorem", slug: "mean-value-theorem", ready: false },
           { number: "3.2", title: "Monotonicity, concavity and graphs", slug: "monotonicity-concavity-graphs", ready: false },
           { number: "3.3", title: "L'Hôpital's rule", slug: "lhopitals-rule", ready: false },
-          // This one has a sample lesson file, so it is marked ready
-          { number: "3.4", title: "Indefinite integrals", slug: "indefinite-integrals", ready: true },
+          // 3.4 is split into parts: one .mdx file per part in
+          // src/content/advanced-mathematics/indefinite-integrals/
+          {
+            number: "3.4",
+            title: "Indefinite integrals",
+            slug: "indefinite-integrals",
+            ready: true,
+            description:
+              "Going backwards from a derivative: what an antiderivative is, why we add +C, why it's called an integral, and the basic formulas.",
+            parts: [
+              {
+                slug: "antiderivatives",
+                title: "Antiderivatives",
+                description: "Derivatives in reverse: \"whose derivative is this?\"",
+                ready: true,
+              },
+              {
+                slug: "the-constant-c",
+                title: "The constant C",
+                description: "Why there are infinitely many answers, and how to pick the right one.",
+                ready: true,
+              },
+              {
+                slug: "why-integral",
+                title: "Why it's called an integral",
+                description: "Adding up tiny rectangles, and why the area is an antiderivative.",
+                ready: true,
+              },
+              {
+                slug: "basic-formulas",
+                title: "Basic formulas",
+                description: "The formula table, two rules, and the exercises from class.",
+                ready: true,
+              },
+            ],
+          },
           { number: "3.5", title: "Substitution rule and integration by parts", slug: "substitution-and-parts-indefinite", ready: false },
         ],
       },
@@ -115,19 +165,68 @@ export function getAllLessons(course: Course): Lesson[] {
   return course.chapters.flatMap((chapter) => chapter.lessons);
 }
 
-// Find one lesson plus its previous/next READY lessons (for the bottom navigation)
-export function getLessonWithNeighbours(course: Course, lessonSlug: string) {
-  // Only ready lessons can be navigated to
-  const readyLessons = getAllLessons(course).filter((lesson) => lesson.ready);
-  // Position of the current lesson in that list
-  const index = readyLessons.findIndex((lesson) => lesson.slug === lessonSlug);
-  // Not found (or not ready) → nothing to show
-  if (index === -1) return undefined;
+// ---------------------------------------------------------------
+// "Pages" = everything a student can read, in order.
+// A lesson without parts is one page; a lesson with parts gives one
+// page per ready part. Used for the Previous / Next buttons.
+// ---------------------------------------------------------------
+export type ReadingPage = {
+  href: string; // where the page lives
+  label: string; // text on the Previous/Next button, e.g. "3.4 Part 2 · The constant C"
+  lesson: Lesson; // the lesson it belongs to
+  part?: Part; // the part, if the lesson is split
+};
+
+// URL of a lesson (or of one of its parts)
+export function lessonHref(course: Course, lesson: Lesson, part?: Part): string {
+  const base = `/courses/${course.slug}/${lesson.slug}`;
+  return part ? `${base}/${part.slug}` : base;
+}
+
+// Position of a part inside its lesson, counted from 1 (for "Part 2 of 4")
+export function partNumber(lesson: Lesson, part: Part): number {
+  return (lesson.parts ?? []).findIndex((p) => p.slug === part.slug) + 1;
+}
+
+// All readable pages of a course, in reading order
+export function getReadingPages(course: Course): ReadingPage[] {
+  return getAllLessons(course)
+    .filter((lesson) => lesson.ready) // skip unfinished lessons
+    .flatMap((lesson): ReadingPage[] => {
+      // Lesson without parts → one page
+      if (!lesson.parts) {
+        return [{ href: lessonHref(course, lesson), label: `${lesson.number} ${lesson.title}`, lesson }];
+      }
+      // Lesson with parts → one page per ready part
+      return lesson.parts
+        .filter((part) => part.ready)
+        .map((part) => ({
+          href: lessonHref(course, lesson, part),
+          label: `${lesson.number} Part ${partNumber(lesson, part)} · ${part.title}`,
+          lesson,
+          part,
+        }));
+    });
+}
+
+// Find a page plus its previous/next pages (for the bottom navigation)
+export function getPageWithNeighbours(course: Course, lessonSlug: string, partSlug?: string) {
+  const pages = getReadingPages(course);
+  // Position of the current page in the list
+  const index = pages.findIndex(
+    (page) => page.lesson.slug === lessonSlug && page.part?.slug === partSlug,
+  );
+  if (index === -1) return undefined; // not found or not ready
   return {
-    lesson: readyLessons[index], // the lesson itself
-    previous: readyLessons[index - 1], // undefined if this is the first one
-    next: readyLessons[index + 1], // undefined if this is the last one
+    page: pages[index],
+    previous: pages[index - 1], // undefined on the first page
+    next: pages[index + 1], // undefined on the last page
   };
+}
+
+// Find a ready lesson by its slug (used by the lesson overview page)
+export function getReadyLesson(course: Course, lessonSlug: string): Lesson | undefined {
+  return getAllLessons(course).find((lesson) => lesson.slug === lessonSlug && lesson.ready);
 }
 
 // Count ready vs total lessons (used for "4 of 16 lessons available")
