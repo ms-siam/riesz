@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------
 // One LESSON page ( /courses/advanced-mathematics/indefinite-integrals )
 // Layout:
-//   - Big screens: course contents on the left, lesson on the right
+//   - Big screens: a "☰ Contents" button opens the course contents as a drawer
 //   - Small screens: a collapsible "Contents" box above the lesson
 //   - Bottom: links to the previous and next lessons
 // The lesson text itself comes from:
@@ -14,6 +14,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { courses, getCourse, getAllLessons, getLessonWithNeighbours } from "@/content/courses";
 import { CourseOutline } from "@/components/course/course-outline";
+import { SidebarDrawer } from "@/components/course/sidebar-drawer";
 
 // Build every READY lesson ahead of time (fast, static pages)
 export function generateStaticParams() {
@@ -52,18 +53,16 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
   return (
     // Two-column grid from 1024px up; single column below that
-    <div className="mx-auto max-w-6xl px-2 py-6 xs:px-4 sm:py-10 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
+    <div className="mx-auto max-w-6xl px-2 py-6 xs:px-4 sm:py-10">
       {/* ---------- Left sidebar (big screens only) ---------- */}
-      <nav aria-label="Course contents" className="hidden lg:block">
-        {/* Sticks while scrolling; scrolls on its own if the list is taller than the screen */}
-        <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pb-6 pr-2">
-          {/* Course title → back to the course page */}
-          <Link href={`/courses/${course.slug}`} className="mb-4 block font-serif font-semibold hover:text-accent">
-            {course.title}
-          </Link>
-          <CourseOutline course={course} currentSlug={lesson.slug} compact />
-        </div>
-      </nav>
+      {/* Collapsible contents for big screens (closed by default) */}
+      <SidebarDrawer>
+        {/* Course title → back to the course page */}
+        <Link href={`/courses/${course.slug}`} className="mb-4 block pr-8 font-serif font-semibold hover:text-accent">
+          {course.title}
+        </Link>
+        <CourseOutline course={course} currentSlug={lesson.slug} compact />
+      </SidebarDrawer>
 
       {/* ---------- Main column ---------- */}
       <div className="min-w-0">
