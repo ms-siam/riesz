@@ -1,0 +1,248 @@
+{/*
+  3.4 Indefinite integrals · Part 1 · Antiderivatives
+  Explanations: from the notebook. Problems: Lecture 11, slides 2.
+  Comments like this one are invisible on the website.
+*/}
+
+# Antiderivatives
+
+<Goal>
+
+- What an **antiderivative** is: a derivative, but backwards
+- The one question that finds it: **"Whose derivative is this?"**
+- How to check your answer in five seconds
+
+**You need:** the derivatives of $x^n$, $\sin x$ and $\cos x$.
+
+</Goal>
+
+## First, what is a derivative?
+
+<Recap>
+
+A derivative tells us **how quickly a function changes** at a single point. For example, if
+
+$$
+f(x) = x^2 \qquad\text{then}\qquad f'(x) = 2x,
+$$
+
+so at $x = 3$ the rate of change is $2 \cdot 3 = 6$.
+
+</Recap>
+
+## Going backwards
+
+You already know how to take a **derivative**: start with a function, and find its rate of change.
+
+Now we ask the **opposite** question. Someone gives us the rate of change. Can we find the function it came from?
+
+$$
+\begin{gathered}
+\text{Derivative:}\quad
+\textcolor{#3B82F6}{\text{function}}
+\longrightarrow
+\textcolor{#16A34A}{\text{rate of change}}
+\\[1.2em]
+\text{Antiderivative:}\quad
+\textcolor{#16A34A}{\text{rate of change}}
+\longrightarrow
+\textcolor{#3B82F6}{\text{function}}
+\end{gathered}
+$$
+
+### A quick example
+
+Start with $x^3$. Its derivative is $3x^2$.
+
+$$
+\color{#3B82F6}{x^3}
+\;\xrightarrow{\text{derivative}}\;
+\color{#16A34A}{3x^2}
+$$
+
+Now go the other way. If someone gives you $3x^2$ and asks *"Where did this come from?"*, 
+
+the answer is $x^3$.
+
+$$
+\color{#3B82F6}{x^3}
+\;\xleftarrow{\text{antiderivative}}\;
+\color{#16A34A}{3x^2}
+$$
+
+We say: $x^3$ is an **antiderivative** of $3x^2$.
+
+## It is just one question
+
+To find an antiderivative, ask yourself:
+
+> **Whose derivative is this?**
+
+Let's try it. **Whose derivative is $\cos x$?**
+
+We already know this derivative:
+
+$$
+\frac{d}{dx}(\sin x) = \cos x
+$$
+
+So the answer is $\sin x$. That means $\sin x$ is an antiderivative of $\cos x$.
+
+**Always check your answer:** take its derivative. If you get back what you started with, you are right.
+
+$$
+\frac{d}{dx}(\sin x) = \cos x \quad ✓
+$$
+
+## Giving them names
+
+In math we give these two functions names:
+
+- $f(x)$ is the function we are **given** (the rate of change).
+- $F(x)$, with a capital $F$, is the function we are **looking for** (the original).
+
+In our example, $f(x) = \cos x$ and $F(x) = \sin x$. The derivative of $F$ gives back $f$:
+
+$$
+F'(x) = f(x)
+$$
+
+<KeyIdea title="Antiderivative">
+
+$F(x)$ is an **antiderivative** of $f(x)$ when
+
+$$
+F'(x) = f(x).
+$$
+
+In words: $F$ is a function whose derivative is $f$.
+
+</KeyIdea>
+
+## Problems
+
+The first problem is the warm-up from class. It is the whole idea in two lines.
+
+<Problem n="1" title="Fill in the blanks" tag="Lecture 11">
+
+1. $(\sin x)' = $ \_\_\_\_\_
+2. If $y' = \cos x$, then $y = $ \_\_\_\_\_
+
+<Hint>
+
+Line 1 goes **forward** (take the derivative). Line 2 goes **backward**: whose derivative is $\cos x$?
+
+</Hint>
+
+<Answer>
+
+1. $\cos x$
+2. $\sin x$. It is the same fact read in the other direction.
+
+</Answer>
+
+</Problem>
+
+Now find **an** antiderivative of each function.
+
+<Problem n="2" tag="Lecture 11">
+
+$f(x) = 2x$
+
+<Hint>
+
+Whose derivative is $2x$? Think of a power of $x$: taking the derivative lowers the power by one.
+
+</Hint>
+
+<Steps>
+
+The derivative of $x^2$ is $2x$:
+
+$$
+(x^2)' = 2x
+$$
+
+So $F(x) = x^2$ is an antiderivative of $2x$.
+
+Check: $(x^2)' = 2x$ ✓
+
+</Steps>
+
+<Answer>$F(x) = x^2$</Answer>
+
+</Problem>
+
+<Problem n="3" tag="Lecture 11">
+
+$f(x) = \sin x$
+
+<Hint>
+
+Which function has $\sin x$ as its derivative? Careful with the sign: $(\cos x)' = -\sin x$.
+
+</Hint>
+
+<Steps>
+
+We know $(\cos x)' = -\sin x$. That has the wrong sign, so put a minus in front:
+
+$$
+(-\cos x)' = -(-\sin x) = \sin x
+$$
+
+So $F(x) = -\cos x$.
+
+Check: $(-\cos x)' = \sin x$ ✓
+
+</Steps>
+
+<Answer>$F(x) = -\cos x$</Answer>
+
+</Problem>
+
+<Problem n="4" tag="Lecture 11">
+
+$f(x) = 2x + \sin x$
+
+<Hint>
+
+It is a sum. Find an antiderivative of each piece (you just did both), then add them.
+
+</Hint>
+
+<Steps>
+
+- An antiderivative of $2x$ is $x^2$.
+- An antiderivative of $\sin x$ is $-\cos x$.
+
+Add them: $F(x) = x^2 - \cos x$.
+
+Check: $(x^2 - \cos x)' = 2x + \sin x$ ✓
+
+</Steps>
+
+<Answer>$F(x) = x^2 - \cos x$</Answer>
+
+</Problem>
+
+<WatchOut title="The sign of sin and cos">
+
+Going backwards, the minus sign moves:
+
+- antiderivative of $\cos x$ is $\sin x$
+- antiderivative of $\sin x$ is $-\cos x$ (not $\cos x$)
+
+If you are unsure, take the derivative of your answer and look at the sign.
+
+</WatchOut>
+
+<Summary>
+
+- An antiderivative undoes a derivative: **rate of change → function**.
+- To find one, ask: **whose derivative is this?**
+- To check, take the derivative of your answer.
+
+**Next:** is $x^2$ the *only* answer for $2x$? What about $x^2 + 5$?
+
+</Summary>
