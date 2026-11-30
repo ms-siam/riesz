@@ -1,0 +1,43 @@
+# Build the site and publish it to GitHub Pages on every push to main
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]   # run when you push to main
+  workflow_dispatch:     # also allow running it by hand from the Actions tab
+
+# Permissions GitHub Pages needs
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # download the code
+      - uses: actions/setup-node@v4        # install Node.js 22
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci                        # install packages
+      - run: npm run build                 # build the static site into "out"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out                        # the folder to publish
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4      # publish it
