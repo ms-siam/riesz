@@ -6,6 +6,7 @@
 
 import Link from "next/link";
 import { courses, countLessons } from "@/content/courses";
+import { countTypes, topics } from "@/content/problems/topics";
 
 export default function HomePage() {
   return (
@@ -56,6 +57,36 @@ export default function HomePage() {
                   {/* Progress of the site itself */}
                   <p className="mt-4 text-xs text-muted">
                     {ready} of {total} lessons available
+                  </p>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* ---------- Problems: every type of problem in a topic ---------- */}
+      <section aria-labelledby="problems-heading" className="mt-12 sm:mt-16">
+        <h2 id="problems-heading" className="text-sm font-semibold uppercase tracking-wider text-muted">
+          Problems
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted">
+          Not tied to a course: every type of problem in a topic, how to recognise it, and practice.
+        </p>
+        {/* Same grid as the course cards */}
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {topics.map((topic) => {
+            const { ready, total } = countTypes(topic);
+            return (
+              <li key={topic.slug}>
+                <Link
+                  href={`/problems/${topic.slug}`}
+                  className="block h-full rounded-lg border border-border bg-surface p-3 transition-colors hover:border-accent xs:p-5"
+                >
+                  <h3 className="font-serif text-lg font-semibold xs:text-xl">{topic.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{topic.description}</p>
+                  <p className="mt-4 text-xs text-muted">
+                    {ready} of {total} problem types written
                   </p>
                 </Link>
               </li>
