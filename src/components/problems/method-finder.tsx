@@ -14,11 +14,11 @@ import { useState } from "react";
 // One question + the method it leads to (prepared by the topic page)
 export type FinderStep = {
   question: string; // the yes/no question
-  examples: string; // examples that fit this question
+  examples: string[]; // examples that fit this question, already turned into math HTML
   title: string; // name of the method/type
   family: string; // family name, e.g. "Rewrite first"
   why: string; // why the method works (one line)
-  example: string; // short worked line
+  example: string; // short worked line, already turned into math HTML
   href: string; // link to the type's section
   ready: boolean; // false = "coming soon"
 };
@@ -78,7 +78,14 @@ export function MethodFinder({ steps, tips }: Props) {
               Question {state.index + 1} of {steps.length}
             </p>
             <p className="mt-1 font-serif text-lg font-semibold xs:text-xl">{steps[state.index].question}</p>
-            <p className="mt-2 break-words text-sm text-muted">For example: {steps[state.index].examples}</p>
+            {/* Examples as real math, one under another */}
+            <p className="mt-3 text-sm text-muted">For example:</p>
+            <ul className="mt-1 space-y-2">
+              {steps[state.index].examples.map((html) => (
+                // overflow-x-auto: a long formula scrolls sideways on small screens
+                <li key={html} className="overflow-x-auto py-1" dangerouslySetInnerHTML={{ __html: html }} />
+              ))}
+            </ul>
             <div className="mt-4 flex flex-wrap gap-2">
               {/* Yes → show the method for this question */}
               <button type="button" className={button} onClick={() => go({ kind: "result", index: state.index })}>
@@ -115,7 +122,8 @@ export function MethodFinder({ steps, tips }: Props) {
             <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">Why it works</p>
             <p className="mt-1">{steps[state.index].why}</p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">Example</p>
-            <p className="mt-1 break-words font-mono text-sm">{steps[state.index].example}</p>
+            {/* The worked line as real math */}
+            <div className="mt-1 overflow-x-auto py-1" dangerouslySetInnerHTML={{ __html: steps[state.index].example }} />
             <div className="mt-4 flex flex-wrap gap-2">
               {/* Link to the full explanation (only when it is written) */}
               {steps[state.index].ready && (
