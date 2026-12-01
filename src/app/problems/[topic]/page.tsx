@@ -7,6 +7,7 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import katex from "katex";
 import { countTypes, getTopic, getType, problemsHref, topics } from "@/content/problems/topics";
 import { MethodFinder, type FinderStep } from "@/components/problems/method-finder";
 import { TopicOutline } from "@/components/problems/topic-outline";
@@ -32,9 +33,16 @@ export default async function TopicPage({ params }: PageProps<"/problems/[topic]
     const found = getType(topic, typeSlug);
     if (!found || !found.type.finder) return []; // skip types without a question
     const { family, type } = found;
+    // Turn LaTeX into real math (HTML) here on the server, so the browser
+    // doesn't need to download KaTeX. \displaystyle = full-size stacked fractions.
+    const toMath = (tex: string) =>
+      katex.renderToString(String.raw`\displaystyle ` + tex, { throwOnError: false });
     return [
       {
-        ...type.finder!,
+        question: type.finder!.question,
+        why: type.finder!.why,
+        examples: type.finder!.examples.map(toMath),
+        example: toMath(type.finder!.example),
         title: type.title,
         family: family.title,
         href: problemsHref(topic, family, type),
