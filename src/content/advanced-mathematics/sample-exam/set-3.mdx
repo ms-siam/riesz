@@ -1,0 +1,668 @@
+{/*
+  6.1 Sample exam · Part 3 · Set 3 (Hard)
+  Same layout as the teacher's sample (6.1_Sample.pdf): 21 questions, 100 points.
+  Every answer was checked with a computer algebra system (sympy).
+*/}
+
+# Set 3: Hard
+
+<Goal>
+
+- A full practice final exam, harder than the sample: most questions join two basic skills
+- **21 questions, 100 points**, in the same four parts as the teacher's sample
+- Every question has a **Hint**, **Show steps** and **Answer**, each hidden until you click
+
+**How to use it:** do the whole set on paper first, with a timer. Open the answers only when you have finished.
+
+</Goal>
+
+## Part 1: Fill in the blank
+
+5 questions, 3 points each, 15 points in total.
+
+<Problem n="1" tag="Part 1">
+
+$\displaystyle\lim_{x\to\infty}\left(1 + \frac2x\right)^{x} = \underline{\qquad\qquad}$.
+
+<Hint>
+
+Make the exponent match: $x = \frac{x}{2}\cdot 2$.
+
+</Hint>
+
+<Steps>
+
+$\left(1 + \frac2x\right)^x = \left[\left(1 + \frac{1}{x/2}\right)^{x/2}\right]^2$.
+
+The bracket tends to $e$, so the limit is $e^2$.
+
+</Steps>
+
+<Answer>
+
+$e^2$
+
+</Answer>
+
+</Problem>
+
+<Problem n="2" tag="Part 1">
+
+The domain of the function $f(x) = \dfrac{\sqrt{4 - x^2}}{\ln x}$ is $\underline{\qquad\qquad}$.
+
+<Hint>
+
+Three conditions: root $\ge 0$, log input $> 0$, denominator $\ne 0$.
+
+</Hint>
+
+<Steps>
+
+$4 - x^2 \ge 0 \Rightarrow -2 \le x \le 2$.
+
+$x > 0$ for $\ln x$.
+
+$\ln x \ne 0 \Rightarrow x \ne 1$.
+
+</Steps>
+
+<Answer>
+
+$(0, 1) \cup (1, 2]$
+
+</Answer>
+
+</Problem>
+
+<Problem n="3" tag="Part 1">
+
+If $y = \ln(\sin x)$, then $\mathrm{d}y = \underline{\qquad\qquad}$.
+
+<Hint>
+
+Chain rule: outside $\ln$, inside $\sin x$.
+
+</Hint>
+
+<Steps>
+
+$y' = \dfrac{1}{\sin x}\cdot\cos x = \cot x$.
+
+</Steps>
+
+<Answer>
+
+$\cot x\,\mathrm{d}x$
+
+</Answer>
+
+</Problem>
+
+<Problem n="4" tag="Part 1">
+
+$(xe^x)'' = \underline{\qquad\qquad}$.
+
+<Hint>
+
+Product rule twice.
+
+</Hint>
+
+<Steps>
+
+$(xe^x)' = e^x + xe^x = (x + 1)e^x$.
+
+$\big((x+1)e^x\big)' = e^x + (x+1)e^x = (x + 2)e^x$.
+
+</Steps>
+
+<Answer>
+
+$(x + 2)e^x$
+
+</Answer>
+
+</Problem>
+
+<Problem n="5" tag="Part 1">
+
+If the function $f(x) = \ln x$ satisfies the hypothesis of the Lagrange Mean Value Theorem on $[1, e]$, then the constant $c = \underline{\qquad\qquad}$.
+
+<Hint>
+
+$f'(c) = \frac1c$.
+
+</Hint>
+
+<Steps>
+
+$\dfrac{\ln e - \ln 1}{e - 1} = \dfrac{1}{e - 1}$.
+
+$\dfrac1c = \dfrac{1}{e - 1} \Rightarrow c = e - 1$, which lies in $(1, e)$.
+
+</Steps>
+
+<Answer>
+
+$c = e - 1$
+
+</Answer>
+
+</Problem>
+
+## Part 2: Multiple choice (A/B/C/D)
+
+7 questions, 3 points each, 21 points in total.
+
+<Problem n="1" tag="Part 2">
+
+The derivative of the function $(\quad)$ **doesn't** equal $\dfrac{1}{1 + x^2}$.
+
+- **A.** $\arctan x$
+- **B.** $\arctan x + \pi$
+- **C.** $\arctan x - 2026$
+- **D.** $\arcsin x$
+
+<Hint>
+
+Remember $(\arcsin x)'$.
+
+</Hint>
+
+<Steps>
+
+A, B, C are $\arctan x$ plus a constant: derivative $\dfrac{1}{1 + x^2}$.
+
+$(\arcsin x)' = \dfrac{1}{\sqrt{1 - x^2}}$.
+
+</Steps>
+
+<Answer>
+
+D
+
+</Answer>
+
+</Problem>
+
+<Problem n="2" tag="Part 2">
+
+The following equation $(\quad)$ holds.
+
+- **A.** $\displaystyle\lim_{x\to 0}(1 + x)^{\frac1x} = 1$
+- **B.** $\displaystyle\lim_{x\to\infty}\left(1 + \frac1x\right)^{x} = e$
+- **C.** $\displaystyle\lim_{x\to 0^+}\left(1 + \frac1x\right)^{x} = e$
+- **D.** $\displaystyle\lim_{x\to\infty}(1 + x)^{\frac1x} = e$
+
+<Hint>
+
+In the important limit, "small thing" and "1 over small thing" must match.
+
+</Hint>
+
+<Steps>
+
+A: this is the important limit, it equals $e$, not $1$.
+
+B: the important limit. True.
+
+C and D: the base and exponent do not match the pattern $(1 + \square)^{1/\square}$ with $\square \to 0$; both limits equal $1$.
+
+</Steps>
+
+<Answer>
+
+B
+
+</Answer>
+
+</Problem>
+
+<Problem n="3" tag="Part 2">
+
+If $f(x) = \begin{cases} \dfrac{\sin 2x}{x}, & x \ne 0 \\ a, & x = 0 \end{cases}$ is continuous at $x = 0$, then $a = (\quad)$.
+
+- **A.** $0$
+- **B.** $1$
+- **C.** $2$
+- **D.** $\dfrac12$
+
+<Hint>
+
+Continuous means $f(0) = \lim_{x\to 0} f(x)$.
+
+</Hint>
+
+<Steps>
+
+$\displaystyle\lim_{x\to 0}\frac{\sin 2x}{x} = 2\cdot\lim\frac{\sin 2x}{2x} = 2$.
+
+So $a = 2$.
+
+</Steps>
+
+<Answer>
+
+C
+
+</Answer>
+
+</Problem>
+
+<Problem n="4" tag="Part 2">
+
+If $F(x) = \displaystyle\int_0^{x^2}\sin t\,\mathrm{d}t$, then $F'(x) = (\quad)$.
+
+- **A.** $\sin x^2$
+- **B.** $2x\sin x^2$
+- **C.** $2x\cos x^2$
+- **D.** $\sin 2x$
+
+<Hint>
+
+Upper limit is $x^2$, not $x$: chain rule.
+
+</Hint>
+
+<Steps>
+
+$F'(x) = \sin(x^2)\cdot(x^2)' = 2x\sin x^2$.
+
+</Steps>
+
+<Answer>
+
+B
+
+</Answer>
+
+</Problem>
+
+<Problem n="5" tag="Part 2">
+
+If $\displaystyle\int f(x)\,\mathrm{d}x = x^2e^x + C$, then $f(x) = (\quad)$.
+
+- **A.** $2xe^x$
+- **B.** $(x^2 + 2x)e^x$
+- **C.** $x^2e^x$
+- **D.** $\dfrac{x^3}{3}e^x$
+
+<Hint>
+
+$f$ is the derivative of the right side.
+
+</Hint>
+
+<Steps>
+
+$(x^2e^x)' = 2xe^x + x^2e^x = (x^2 + 2x)e^x$.
+
+</Steps>
+
+<Answer>
+
+B
+
+</Answer>
+
+</Problem>
+
+<Problem n="6" tag="Part 2">
+
+The value of the integral $\displaystyle\int_0^{\frac{\pi}{2}}\sin^6 x\,\mathrm{d}x$ is $(\quad)$.
+
+- **A.** $\dfrac{5\pi}{32}$
+- **B.** $\dfrac{5}{32}$
+- **C.** $\dfrac{8}{15}$
+- **D.** $\dfrac{5\pi}{16}$
+
+<Hint>
+
+Wallis, $n = 6$ is even, so a $\frac{\pi}{2}$ appears.
+
+</Hint>
+
+<Steps>
+
+$\dfrac{5\cdot3\cdot1}{6\cdot4\cdot2}\cdot\dfrac{\pi}{2} = \dfrac{15}{48}\cdot\dfrac{\pi}{2} = \dfrac{5\pi}{32}$.
+
+</Steps>
+
+<Answer>
+
+A
+
+</Answer>
+
+</Problem>
+
+<Problem n="7" tag="Part 2">
+
+At the point $x = 0$, the function $f(x) = x|x|$ is $(\quad)$.
+
+- **A.** continuous and differentiable
+- **B.** neither continuous nor differentiable
+- **C.** continuous but not differentiable
+- **D.** differentiable but not continuous
+
+<Hint>
+
+Use the definition: $\lim_{h\to 0}\frac{f(h) - f(0)}{h}$.
+
+</Hint>
+
+<Steps>
+
+$f$ is continuous: $x|x| \to 0 = f(0)$.
+
+$\dfrac{f(h) - f(0)}{h} = \dfrac{h|h|}{h} = |h| \to 0$ from both sides.
+
+Both one-sided derivatives equal $0$, so $f'(0) = 0$ exists.
+
+</Steps>
+
+<Answer>
+
+A
+
+</Answer>
+
+</Problem>
+
+## Part 3: Calculation problems
+
+7 questions, 7 points each, 49 points in total.
+
+<Problem n="1" tag="Part 3">
+
+Find the limit:
+
+$$
+\lim_{x\to 0}\frac{\sqrt{1 + x} - 1}{\sin 2x}.
+$$
+
+<Hint>
+
+$\sqrt{1 + x} - 1 \sim \frac12 x$ and $\sin 2x \sim 2x$.
+
+</Hint>
+
+<Steps>
+
+Replace with equivalents: $\dfrac{\frac12 x}{2x}$.
+
+$= \dfrac14$.
+
+</Steps>
+
+<Answer>
+
+$\dfrac14$
+
+</Answer>
+
+</Problem>
+
+<Problem n="2" tag="Part 3">
+
+Find the limit:
+
+$$
+\lim_{x\to 0}\frac{x - \sin x}{x^3}.
+$$
+
+<Hint>
+
+$\frac00$. L'Hôpital, then a known limit.
+
+</Hint>
+
+<Steps>
+
+L'Hôpital: $\displaystyle\lim\frac{1 - \cos x}{3x^2}$, still $\frac00$.
+
+$1 - \cos x \sim \frac12 x^2$, so this is $\dfrac{\frac12 x^2}{3x^2} = \dfrac16$.
+
+</Steps>
+
+<Answer>
+
+$\dfrac16$
+
+</Answer>
+
+</Problem>
+
+<Problem n="3" tag="Part 3">
+
+Differentiate the function:
+
+$$
+y = \ln\!\left(x + \sqrt{1 + x^2}\right) + x\arctan x.
+$$
+
+<Hint>
+
+The first term is a slide example: its derivative simplifies a lot.
+
+</Hint>
+
+<Steps>
+
+$\left[\ln(x + \sqrt{1+x^2})\right]' = \dfrac{1 + \frac{x}{\sqrt{1+x^2}}}{x + \sqrt{1+x^2}} = \dfrac{1}{\sqrt{1 + x^2}}$.
+
+$(x\arctan x)' = \arctan x + \dfrac{x}{1 + x^2}$.
+
+</Steps>
+
+<Answer>
+
+$y' = \dfrac{1}{\sqrt{1 + x^2}} + \arctan x + \dfrac{x}{1 + x^2}$
+
+</Answer>
+
+</Problem>
+
+<Problem n="4" tag="Part 3">
+
+The equation $e^y + xy = e$ defines $y$ as a function of $x$. Find $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ at the point $(0, 1)$.
+
+<Hint>
+
+Differentiate both sides, solve for $y'$, then substitute $x = 0$, $y = 1$.
+
+</Hint>
+
+<Steps>
+
+$e^y y' + y + xy' = 0$.
+
+$y' = -\dfrac{y}{e^y + x}$.
+
+At $(0, 1)$: $y' = -\dfrac{1}{e}$.
+
+</Steps>
+
+<Answer>
+
+$\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{(0,1)} = -\dfrac1e$
+
+</Answer>
+
+</Problem>
+
+<Problem n="5" tag="Part 3">
+
+Find the indefinite integral:
+
+$$
+\int\frac{x^2}{1 + x^2}\,\mathrm{d}x.
+$$
+
+<Hint>
+
+Add and subtract 1 on top.
+
+</Hint>
+
+<Steps>
+
+$\dfrac{x^2}{1 + x^2} = \dfrac{(1 + x^2) - 1}{1 + x^2} = 1 - \dfrac{1}{1 + x^2}$.
+
+Integrate: $x - \arctan x + C$.
+
+</Steps>
+
+<Answer>
+
+$x - \arctan x + C$
+
+</Answer>
+
+</Problem>
+
+<Problem n="6" tag="Part 3">
+
+Find the indefinite integral:
+
+$$
+\int x^2e^x\,\mathrm{d}x.
+$$
+
+<Hint>
+
+By parts twice, $u$ = the power each time.
+
+</Hint>
+
+<Steps>
+
+$\displaystyle\int x^2\,\mathrm{d}(e^x) = x^2e^x - \int 2xe^x\,\mathrm{d}x$.
+
+$\displaystyle\int 2xe^x\,\mathrm{d}x = 2(xe^x - e^x)$.
+
+Together: $x^2e^x - 2xe^x + 2e^x + C$.
+
+</Steps>
+
+<Answer>
+
+$(x^2 - 2x + 2)e^x + C$
+
+</Answer>
+
+</Problem>
+
+<Problem n="7" tag="Part 3">
+
+If the continuous function $f(x)$ satisfies
+
+$$
+f(x) = x + 2\int_0^1 f(t)\,\mathrm{d}t,
+$$
+
+then find the expression of $f(x)$.
+
+<Hint>
+
+Let $A = \int_0^1 f(t)\,\mathrm{d}t$ and integrate both sides from 0 to 1.
+
+</Hint>
+
+<Steps>
+
+$f(x) = x + 2A$.
+
+$A = \displaystyle\int_0^1(x + 2A)\,\mathrm{d}x = \frac12 + 2A$.
+
+$-A = \frac12 \Rightarrow A = -\frac12$.
+
+</Steps>
+
+<Answer>
+
+$f(x) = x - 1$
+
+</Answer>
+
+</Problem>
+
+## Part 4: Application problems
+
+2 questions, 8 points for the first, 7 for the second, 15 points in total.
+
+<Problem n="1" tag="Part 4">
+
+Find the critical points of
+
+$$
+f(x) = x^4 - 2x^2.
+$$
+
+Identify the intervals on which $f$ is increasing and decreasing. Find the function's local extreme values.
+
+<Hint>
+
+$f'(x) = 4x(x - 1)(x + 1)$: three critical points, four intervals.
+
+</Hint>
+
+<Steps>
+
+$f'(x) = 4x^3 - 4x = 4x(x - 1)(x + 1) = 0 \Rightarrow x = -1, 0, 1$.
+
+Signs of $f'$: $(-\infty, -1)$: $-$; $(-1, 0)$: $+$; $(0, 1)$: $-$; $(1, +\infty)$: $+$.
+
+Local minima $f(-1) = f(1) = 1 - 2 = -1$. Local maximum $f(0) = 0$.
+
+<ExamGraph id="s3-p4-q1-solution" />
+
+</Steps>
+
+<Answer>
+
+Critical points $x = -1, 0, 1$. Decreasing on $(-\infty, -1)$ and $(0, 1)$; increasing on $(-1, 0)$ and $(1, +\infty)$. Local min $f(\pm1) = -1$, local max $f(0) = 0$.
+
+</Answer>
+
+</Problem>
+
+<Problem n="2" tag="Part 4">
+
+Find the total area of the region enclosed by the curve $y = x^3$ and the line $y = x$.
+
+<ExamGraph id="s3-p4-q2" />
+
+<Hint>
+
+They meet three times. The top curve changes, so split the integral.
+
+</Hint>
+
+<Steps>
+
+$x^3 = x \Rightarrow x(x-1)(x+1) = 0 \Rightarrow x = -1, 0, 1$.
+
+On $[-1, 0]$: $x^3 \ge x$. On $[0, 1]$: $x \ge x^3$.
+
+$A = \displaystyle\int_{-1}^0(x^3 - x)\,\mathrm{d}x + \int_0^1(x - x^3)\,\mathrm{d}x = \frac14 + \frac14$.
+
+</Steps>
+
+<Answer>
+
+$A = \dfrac12$
+
+</Answer>
+
+</Problem>
+
+<Summary>
+
+- Score yourself: Part 1 and Part 2 are 3 points each, Part 3 is 7 points each, Part 4 is 8 + 7 points.
+- For every question you missed, open the **Hint** first and try again before reading the steps.
+- Check answers the quick way: differentiate an integral, substitute a point, or plug a number into a limit.
+
+**Next:** Set 4, hard.
+
+</Summary>
