@@ -144,7 +144,23 @@ export const courses: Course[] = [
         number: 6,
         title: "Review",
         lessons: [
-          { number: "6.1", title: "Sample exam", slug: "sample-exam", ready: false },
+          // 6.1 is split into parts: one .mdx file per practice set in
+          // src/content/advanced-mathematics/sample-exam/
+          {
+            number: "6.1",
+            title: "Sample exam",
+            slug: "sample-exam",
+            ready: true,
+            description:
+              "Five full practice final exams in the teacher's format: 21 questions and 100 points each, from standard to hardest, with hints, steps and answers.",
+            parts: [
+              { slug: "set-1", title: "Set 1: Standard", description: "Same level as the teacher's sample.", ready: true },
+              { slug: "set-2", title: "Set 2: Standard", description: "Same level, different functions.", ready: true },
+              { slug: "set-3", title: "Set 3: Hard", description: "Two basic skills joined in each question.", ready: true },
+              { slug: "set-4", title: "Set 4: Hard", description: "Parametric curves, tangents, L'Hôpital and volumes.", ready: true },
+              { slug: "set-5", title: "Set 5: Hardest", description: "Three basic ideas joined in each question.", ready: true },
+            ],
+          },
         ],
       },
     ],
