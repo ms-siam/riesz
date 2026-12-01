@@ -15,6 +15,7 @@ import { CurveFamily } from "@/components/figures/curve-family";
 import { AreaStripFigure } from "@/components/figures/area-strip-figure";
 import { ProblemType, Recognise, WhyItWorks, Method } from "@/components/problems/problem-type";
 import { AreaGrowthFigure } from "@/components/figures/area-growth-figure";
+import { ExamGraph } from "@/components/figures/exam-graph";
 
 // Blocks available in every lesson
 const components: MDXComponents = {
@@ -38,6 +39,7 @@ const components: MDXComponents = {
   CurveFamily,
   AreaStripFigure,
   AreaGrowthFigure,
+  ExamGraph, // static graphs for the sample exam (picked by id)
   // Problems section (one problem type and its parts)
   ProblemType,
   Recognise,
