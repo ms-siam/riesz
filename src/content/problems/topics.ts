@@ -30,9 +30,9 @@ export type ProblemTypeInfo = {
   ready: boolean; // true = its section is written
   finder?: {
     question: string; // yes/no question, e.g. "Is it a fraction whose top splits?"
-    examples: string; // a few examples, plain text
+    examples: string[]; // a few example integrals, each written in LaTeX (shown as real math)
     why: string; // one line: why the method works
-    example: string; // one short worked line, plain text
+    example: string; // one short worked line, in LaTeX
   };
   seenIn?: SeenIn[]; // course lessons where this type appears
 };
@@ -101,9 +101,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Is it exactly a formula from the table (maybe times a number)?",
-              examples: "∫ cos x dx,   ∫ eˣ dx,   ∫ 1/(1+x²) dx,   ∫ x⁵ dx",
+              examples: [String.raw`\int \cos x\,dx`, String.raw`\int e^x\,dx`, String.raw`\int \frac{1}{1+x^2}\,dx`, String.raw`\int x^5\,dx`],
               why: "Every formula is a derivative read backwards.",
-              example: "∫ cos x dx = sin x + C, because (sin x)′ = cos x",
+              example: String.raw`\int \cos x\,dx = \sin x + C \quad \text{because} \quad (\sin x)' = \cos x`,
             },
             seenIn: [{ label: "3.4 Part 4 · Basic formulas", href: `${L34}/basic-formulas` }],
           },
@@ -122,9 +122,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Is it a sum or difference of terms, or a number times a function?",
-              examples: "∫ (x² − 2x + 5) dx,   ∫ (eˣ − 4x) dx,   ∫ 3 sec²x dx",
+              examples: [String.raw`\int (x^2 - 2x + 5)\,dx`, String.raw`\int (e^x - 4x)\,dx`, String.raw`\int 3\sec^2 x\,dx`],
               why: "Derivatives of sums are sums, so integrals split the same way.",
-              example: "∫ (eˣ − 4x) dx = eˣ − 2x² + C. Then check each piece with the finder again.",
+              example: String.raw`\int (e^x - 4x)\,dx = e^x - 2x^2 + C`,
             },
             seenIn: [{ label: "3.4 Part 4 · Exercises 3, 4, 8", href: `${L34}/basic-formulas` }],
           },
@@ -134,9 +134,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Do you see a root, or a power of x on the bottom?",
-              examples: "∫ √x dx,   ∫ x√x dx,   ∫ 1/x³ dx",
+              examples: [String.raw`\int \sqrt{x}\,dx`, String.raw`\int x\sqrt{x}\,dx`, String.raw`\int \frac{1}{x^3}\,dx`],
               why: "The power rule only works on xⁿ, so write everything as xⁿ.",
-              example: "∫ √x dx = ∫ x^(1/2) dx = (2/3)x^(3/2) + C",
+              example: String.raw`\int \sqrt{x}\,dx = \int x^{1/2}\,dx = \frac{2}{3}x^{3/2} + C`,
             },
             seenIn: [{ label: "3.4 Part 4 · Exercises 1, 2", href: `${L34}/basic-formulas` }],
           },
@@ -146,9 +146,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Are brackets multiplied together, or is a bracket squared?",
-              examples: "∫ (x+1)² dx,   ∫ √x (x − 1) dx,   ∫ (2x−3)(x+4) dx",
+              examples: [String.raw`\int (x+1)^2\,dx`, String.raw`\int \sqrt{x}\,(x-1)\,dx`, String.raw`\int (2x-3)(x+4)\,dx`],
               why: "There is no product rule for integrals, but a sum of powers is easy.",
-              example: "(x+1)² = x² + 2x + 1 → x³/3 + x² + x + C",
+              example: String.raw`(x+1)^2 = x^2 + 2x + 1 \;\Rightarrow\; \frac{x^3}{3} + x^2 + x + C`,
             },
           },
           {
@@ -157,9 +157,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Is it a fraction whose top can be split over the bottom?",
-              examples: "∫ (x² + 3x − 1)/x dx,   ∫ (1 + x + x²)/(x(1 + x²)) dx",
+              examples: [String.raw`\int \frac{x^2 + 3x - 1}{x}\,dx`, String.raw`\int \frac{1 + x + x^2}{x(1 + x^2)}\,dx`],
               why: "Each smaller fraction cancels into something from the table.",
-              example: "(x² + 3x − 1)/x = x + 3 − 1/x → x²/2 + 3x − ln|x| + C",
+              example: String.raw`\frac{x^2 + 3x - 1}{x} = x + 3 - \frac{1}{x} \;\Rightarrow\; \frac{x^2}{2} + 3x - \ln|x| + C`,
             },
             seenIn: [{ label: "3.4 Part 4 · Exercise 5", href: `${L34}/basic-formulas` }],
           },
@@ -169,9 +169,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Do the top and bottom of the fraction look almost the same?",
-              examples: "∫ x²/(1 + x²) dx,   ∫ x⁴/(1 + x²) dx,   ∫ x/(x + 1) dx",
+              examples: [String.raw`\int \frac{x^2}{1 + x^2}\,dx`, String.raw`\int \frac{x^4}{1 + x^2}\,dx`, String.raw`\int \frac{x}{x + 1}\,dx`],
               why: "Make the top contain the bottom; that part cancels to 1.",
-              example: "x²/(1+x²) = 1 − 1/(1+x²) → x − arctan x + C",
+              example: String.raw`\frac{x^2}{1 + x^2} = 1 - \frac{1}{1 + x^2} \;\Rightarrow\; x - \arctan x + C`,
             },
             seenIn: [{ label: "3.4 Part 4 · Exercise 7", href: `${L34}/basic-formulas` }],
           },
@@ -181,9 +181,9 @@ export const topics: Topic[] = [
             ready: true,
             finder: {
               question: "Is there tan², cot², sin² or cos², or a trig mix not in the table?",
-              examples: "∫ tan²x dx,   ∫ sin²(x/2) dx,   ∫ cos 2x/(cos x − sin x) dx",
+              examples: [String.raw`\int \tan^2 x\,dx`, String.raw`\int \sin^2 \frac{x}{2}\,dx`, String.raw`\int \frac{\cos 2x}{\cos x - \sin x}\,dx`],
               why: "An identity turns it into functions that are in the table.",
-              example: "tan²x = sec²x − 1 → tan x − x + C",
+              example: String.raw`\tan^2 x = \sec^2 x - 1 \;\Rightarrow\; \tan x - x + C`,
             },
             seenIn: [{ label: "3.4 Part 4 · Exercise 6", href: `${L34}/basic-formulas` }],
           },
@@ -202,9 +202,9 @@ export const topics: Topic[] = [
             ready: false,
             finder: {
               question: "Is it a table formula, but with ax + b in place of x?",
-              examples: "∫ e^(3x) dx,   ∫ cos(2x + 1) dx,   ∫ (5x − 2)⁴ dx",
+              examples: [String.raw`\int e^{3x}\,dx`, String.raw`\int \cos(2x + 1)\,dx`, String.raw`\int (5x - 2)^4\,dx`],
               why: "Same formula, then divide by a (the inside's derivative).",
-              example: "∫ e^(3x) dx = (1/3)e^(3x) + C",
+              example: String.raw`\int e^{3x}\,dx = \frac{1}{3}e^{3x} + C`,
             },
           },
           {
@@ -213,9 +213,9 @@ export const topics: Topic[] = [
             ready: false,
             finder: {
               question: "Is there a function inside another, and the inside's derivative is also there?",
-              examples: "∫ 2x cos(x²) dx,   ∫ eˣ/(1 + eˣ) dx,   ∫ sin x cos x dx",
+              examples: [String.raw`\int 2x\cos(x^2)\,dx`, String.raw`\int \frac{e^x}{1 + e^x}\,dx`, String.raw`\int \sin x\cos x\,dx`],
               why: "Let u = the inside; du is already in the integral.",
-              example: "u = x², du = 2x dx → ∫ cos u du = sin(x²) + C",
+              example: String.raw`u = x^2,\; du = 2x\,dx \;\Rightarrow\; \int \cos u\,du = \sin(x^2) + C`,
             },
           },
         ],
@@ -233,9 +233,9 @@ export const topics: Topic[] = [
             ready: false,
             finder: {
               question: "Is it a product of two different kinds of function?",
-              examples: "∫ x eˣ dx,   ∫ x sin x dx,   ∫ ln x dx,   ∫ eˣ sin x dx",
+              examples: [String.raw`\int x e^x\,dx`, String.raw`\int x\sin x\,dx`, String.raw`\int \ln x\,dx`, String.raw`\int e^x \sin x\,dx`],
               why: "Trade the product for an easier one: ∫ u dv = uv − ∫ v du.",
-              example: "∫ x eˣ dx = x eˣ − eˣ + C",
+              example: String.raw`\int x e^x\,dx = x e^x - e^x + C`,
             },
           },
           { slug: "parts-cyclic", title: "Repeating cases (eˣ sin x)", ready: false },
@@ -254,9 +254,9 @@ export const topics: Topic[] = [
             ready: false,
             finder: {
               question: "Are there powers or products of sin and cos (higher than in the table)?",
-              examples: "∫ sin³x dx,   ∫ sin²x cos³x dx,   ∫ cos⁴x dx",
+              examples: [String.raw`\int \sin^3 x\,dx`, String.raw`\int \sin^2 x\cos^3 x\,dx`, String.raw`\int \cos^4 x\,dx`],
               why: "Split off one factor and use sin² + cos² = 1 or double angles.",
-              example: "sin³x = (1 − cos²x) sin x, then substitute u = cos x",
+              example: String.raw`\sin^3 x = (1 - \cos^2 x)\sin x, \text{ then put } u = \cos x`,
             },
           },
         ],
@@ -274,9 +274,9 @@ export const topics: Topic[] = [
             ready: false,
             finder: {
               question: "Is it a polynomial over a polynomial that none of the above simplified?",
-              examples: "∫ 1/((x − 1)(x + 2)) dx,   ∫ (3x + 1)/(x² − x) dx",
+              examples: [String.raw`\int \frac{1}{(x - 1)(x + 2)}\,dx`, String.raw`\int \frac{3x + 1}{x^2 - x}\,dx`],
               why: "Break it into simple fractions, each one is a ln or arctan.",
-              example: "1/((x−1)(x+2)) = (1/3)/(x−1) − (1/3)/(x+2)",
+              example: String.raw`\frac{1}{(x - 1)(x + 2)} = \frac{1/3}{x - 1} - \frac{1/3}{x + 2}`,
             },
           },
           { slug: "complete-square", title: "Completing the square", ready: false },
@@ -295,9 +295,9 @@ export const topics: Topic[] = [
             ready: false,
             finder: {
               question: "Is there √(a² − x²), √(a² + x²) or √(x² − a²)?",
-              examples: "∫ √(4 − x²) dx,   ∫ 1/√(x² + 9) dx",
+              examples: [String.raw`\int \sqrt{4 - x^2}\,dx`, String.raw`\int \frac{1}{\sqrt{x^2 + 9}}\,dx`],
               why: "A trig substitution turns the root into a single trig function.",
-              example: "√(a² − x²): put x = a sin t",
+              example: String.raw`\sqrt{a^2 - x^2}: \text{ put } x = a\sin t`,
             },
           },
         ],
